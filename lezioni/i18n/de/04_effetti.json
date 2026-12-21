@@ -1,0 +1,61 @@
+{
+ "titolo": "5 · Effekte: Filter und Hall",
+ "descrizione": "Du fügst den Drums einen Auto Filter hinzu und schickst mit den Sends etwas Sound zum Hall.",
+ "fine": "Jetzt kannst du Effekte und Sends benutzen!",
+ "passi": [
+  {
+   "testo": "Wähle Spur 1",
+   "spiega": "Der Effekt kommt auf diese Spur.",
+   "bolla": "Klicke auf den Namen von Spur 1",
+   "se_non_vedo": null
+  },
+  {
+   "testo": "Klicke im Browser auf «Alle»",
+   "spiega": "So durchsucht die Suche die ganze Library.",
+   "bolla": "Klicke auf Alle",
+   "se_non_vedo": null
+  },
+  {
+   "testo": "Suche Auto Filter",
+   "spiega": "",
+   "bolla": "Hier klicken und auto filter tippen",
+   "se_non_vedo": null
+  },
+  {
+   "testo": "Zieh Auto Filter auf Spur 1",
+   "spiega": "Effekte reihen sich nach dem Instrument auf, von links nach rechts.",
+   "bolla": "Auf Spur 1 ziehen (oder Doppelklick)",
+   "se_non_vedo": null
+  },
+  {
+   "testo": "Starte den Beat",
+   "spiega": "So hörst du den Effekt, während du ihn einstellst.",
+   "bolla": "Clip starten",
+   "se_non_vedo": null
+  },
+  {
+   "testo": "Beweg die Filterfrequenz",
+   "spiega": "Zieh den großen Frequenzregler hoch und runter: tiefer klingt dunkel und fern, höher wieder voll. Der klassische Trick für Breaks. Dann Weiter.",
+   "bolla": null,
+   "se_non_vedo": null
+  },
+  {
+   "testo": "Schick die Drums zum Hall",
+   "spiega": "Send A schickt einen Teil des Sounds zur Spur A-Reverb. Je höher, desto mehr klingen die Drums «in einem großen Raum». Weniger ist mehr! Dann Weiter.",
+   "bolla": "Send A nach oben ziehen",
+   "se_non_vedo": null
+  },
+  {
+   "testo": "Der eigentliche Hall",
+   "spiega": "Hier ist der gemeinsame Hall: alle Spuren können mit ihrem Send A Sound dorthin schicken.",
+   "bolla": "Return-Spur A-Reverb",
+   "se_non_vedo": null
+  },
+  {
+   "testo": "Alles stoppen",
+   "spiega": "",
+   "bolla": "Stopp",
+   "se_non_vedo": null
+  }
+ ]
+}

@@ -1,0 +1,86 @@
+{
+ "titolo": "2 · Dein erster Beat (Drum Rack)",
+ "descrizione": "Du lädst ein Drum-Kit, erstellst einen Clip und zeichnest Kick, Snare und Hi-Hat. Am Ende läuft der Beat im Loop.",
+ "fine": "Du hast deinen ersten Beat gemacht! Nächster Schritt: Lektion 3 mit dem Synth Drift.",
+ "bolla_alt": "Klicke «Nein», um nicht zu speichern (oder «Ja», wenn du es brauchst)",
+ "passi": [
+  {
+   "testo": "Öffne das Menü Datei",
+   "spiega": "Wir starten mit einem leeren Projekt, damit du immer weißt, wo alles ist.",
+   "bolla": "Klicke auf Datei",
+   "se_non_vedo": null
+  },
+  {
+   "testo": "Klicke auf «Neues Live-Set»",
+   "spiega": "Wenn Ableton fragt, ob das alte Projekt gespeichert werden soll, wähle «Nein» (oder «Ja», wenn du es brauchst).",
+   "bolla": "Neues Live-Set",
+   "se_non_vedo": "Öffne zuerst das Menü Datei oben links."
+  },
+  {
+   "testo": "Öffne die Kategorie Drums",
+   "spiega": "Hier sind fertige Drum-Kits.",
+   "bolla": "Klicke auf Drums",
+   "se_non_vedo": null
+  },
+  {
+   "testo": "Zieh ein Kit auf die Spur 1-MIDI",
+   "spiega": "Halte die Maus auf dem Kit gedrückt und zieh es auf den Namen der Spur 1-MIDI. Du kannst auch doppelt auf das Kit klicken: es wird auf die ausgewählte Spur geladen. Ein Klick auf ein Kit spielt eine Vorschau.",
+   "bolla": "Zieh dieses Kit auf Spur 1 (oder Doppelklick)",
+   "se_non_vedo": "Öffne die Kategorie Drums im Browser links."
+  },
+  {
+   "testo": "Hör dir die Sounds des Kits an",
+   "spiega": "Das ist das Drum Rack: jedes Quadrat (Pad) ist ein Sound. Klicke auf die Pads, um sie zu hören: Kick, Snare, Clap, Hihat.",
+   "bolla": null,
+   "se_non_vedo": null
+  },
+  {
+   "testo": "Doppelklick auf den ersten Slot von Spur 1",
+   "spiega": "Du erstellst einen leeren MIDI-Clip mit 1 Takt für den Rhythmus.",
+   "bolla": "Doppelklick hier: neuer Clip",
+   "se_non_vedo": null
+  },
+  {
+   "testo": "Schalte den Zeichenmodus ein",
+   "spiega": "Mit dem Stift fügt jeder Klick ins Raster eine Note hinzu; ein Klick auf eine Note entfernt sie.",
+   "bolla": "Klicke auf den Stift (Taste B)",
+   "se_non_vedo": null
+  },
+  {
+   "testo": "Zeichne die Kick auf die 4 Schläge",
+   "spiega": "Such die Zeile Kick: wenn du sie nicht siehst, scrolle mit dem Mausrad über die Namen links. Wenn der Editor klein ist, zieh die Trennlinie nach oben. Klicke auf das erste Kästchen jedes Schlags: 1, 1.2, 1.3, 1.4 (die stärkeren senkrechten Linien). Das ist der klassische House-«Four on the Floor». Dann Weiter.",
+   "bolla": "In der Zeile «Kick» die 4 Schläge klicken",
+   "se_non_vedo": null
+  },
+  {
+   "testo": "Snare oder Clap auf 2 und 4",
+   "spiega": "In der Zeile Snare (oder Clap) auf den zweiten und vierten Schlag klicken (1.2 und 1.4). Dann Weiter.",
+   "bolla": "Zeile Snare/Clap: Schläge 2 und 4",
+   "se_non_vedo": null
+  },
+  {
+   "testo": "Offbeat-Hi-Hat hinzufügen",
+   "spiega": "In der Zeile Hihat in die Mitte zwischen die Schläge klicken (die Kästchen direkt nach jeder Kick). Das gibt den Groove. Dann Weiter.",
+   "bolla": "Zeile Hihat: zwischen den Schlägen",
+   "se_non_vedo": null
+  },
+  {
+   "testo": "Starte den Clip",
+   "spiega": "Das kleine Dreieck links am Clip startet ihn. Er läuft im Loop, bis du ihn stoppst.",
+   "bolla": "Klicke auf das kleine Dreieck ▶",
+   "se_non_vedo": null
+  },
+  {
+   "testo": "Anhören und anpassen",
+   "spiega": "Während er läuft, kannst du mit dem Stift Noten hinzufügen oder entfernen: du hörst es sofort. Wenn es dir gefällt, drücke Weiter.",
+   "bolla": null,
+   "se_non_vedo": null
+  },
+  {
+   "testo": "Alles stoppen",
+   "spiega": "Stopp hält die Musik an.",
+   "bolla": "Stopp (oder Leertaste)",
+   "se_non_vedo": null
+  }
+ ]
+}

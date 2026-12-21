@@ -1,0 +1,79 @@
+{
+ "titolo": "1 · Get to know Ableton in 2 minutes",
+ "descrizione": "A guided tour of the screen: what each area does. You don't create anything, just look and press Next.",
+ "fine": "Tour complete! Now you know the main areas. Try lesson 2 to make your first beat.",
+ "passi": [
+  {
+   "testo": "This is the Transport bar",
+   "spiega": "Here you control the song tempo, start and stop the music, and record.",
+   "bolla": null,
+   "se_non_vedo": null
+  },
+  {
+   "testo": "Tempo (BPM)",
+   "spiega": "The song speed in beats per minute. House/minimal is usually 120–126. Change it by dragging up/down with the mouse or double-clicking and typing the number.",
+   "bolla": null,
+   "se_non_vedo": null
+  },
+  {
+   "testo": "Metronome",
+   "spiega": "Turns on the «tick tock» that marks the beats: useful when you play or record.",
+   "bolla": null,
+   "se_non_vedo": null
+  },
+  {
+   "testo": "Play and Stop",
+   "spiega": "Start and stop everything. Shortcut: the space bar.",
+   "bolla": null,
+   "se_non_vedo": null
+  },
+  {
+   "testo": "The Browser",
+   "spiega": "Your warehouse: sounds, drums, instruments, effects, plug-ins and samples. From here you drag things onto tracks.",
+   "bolla": null,
+   "se_non_vedo": null
+  },
+  {
+   "testo": "Browser categories",
+   "spiega": "Drums = drum kits · Instruments = synths and samplers · Audio Effects = reverb, delay, filters… · Plug-Ins = external plug-ins (VST).",
+   "bolla": null,
+   "se_non_vedo": null
+  },
+  {
+   "testo": "Session View",
+   "spiega": "Each column is a track. The boxes (slots) hold clips: pieces of music that loop. This is where you try ideas.",
+   "bolla": null,
+   "se_non_vedo": null
+  },
+  {
+   "testo": "A slot",
+   "spiega": "Double-click an empty slot on a MIDI track = new clip to write notes in.",
+   "bolla": null,
+   "se_non_vedo": null
+  },
+  {
+   "testo": "The track mixer",
+   "spiega": "Volume, pan (left/right), sends to effects, and the buttons: number = on/off, S = solo, circle = record arm.",
+   "bolla": null,
+   "se_non_vedo": null
+  },
+  {
+   "testo": "Detail View",
+   "spiega": "At the bottom you see the instruments and effects of the selected track, or the clip's notes. Shift+Tab switches between them.",
+   "bolla": null,
+   "se_non_vedo": null
+  },
+  {
+   "testo": "The Info View (bottom left)",
+   "spiega": "Golden tip: hover over anything and Ableton explains what it is right there.",
+   "bolla": null,
+   "se_non_vedo": null
+  },
+  {
+   "testo": "Computer MIDI Keyboard",
+   "spiega": "When on, you can play instruments with your PC keyboard (A S D F G H J K). Shortcut: M.",
+   "bolla": null,
+   "se_non_vedo": null
+  }
+ ]
+}

@@ -1,0 +1,43 @@
+{
+ "titolo": "8 · Track speichern und exportieren",
+ "descrizione": "Du speicherst das Projekt und exportierst es als WAV/MP3 zum Anhören oder Auflegen.",
+ "fine": "Track exportiert! Du findest ihn im gewählten Ordner.",
+ "passi": [
+  {
+   "testo": "Öffne das Menü Datei",
+   "spiega": "",
+   "bolla": "Datei",
+   "se_non_vedo": null
+  },
+  {
+   "testo": "Live-Set speichern unter…",
+   "spiega": "Wähle einen Ordner und einen Namen. Danach reicht Strg+S zum Speichern.",
+   "bolla": "Live-Set speichern unter…",
+   "se_non_vedo": null
+  },
+  {
+   "testo": "Name und Ordner wählen, dann Speichern",
+   "spiega": "Wenn du gespeichert hast, drücke Weiter.",
+   "bolla": null,
+   "se_non_vedo": null
+  },
+  {
+   "testo": "Öffne nochmal das Menü Datei",
+   "spiega": "",
+   "bolla": "Datei",
+   "se_non_vedo": null
+  },
+  {
+   "testo": "Audio/Video exportieren…",
+   "spiega": "Kurzbefehl: Strg+Shift+R.",
+   "bolla": "Audio/Video exportieren…",
+   "se_non_vedo": null
+  },
+  {
+   "testo": "Export-Einstellungen",
+   "spiega": "Spuren: Main (der ganze Song). Format WAV 24 Bit für beste Qualität; du kannst auch MP3 anhaken. Dann Exportieren, Ordner und Namen wählen. Wenn du fertig bist, drücke Weiter.",
+   "bolla": null,
+   "se_non_vedo": null
+  }
+ ]
+}

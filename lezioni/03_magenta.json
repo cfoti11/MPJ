@@ -1,0 +1,288 @@
+{
+ "titolo": "4 · Magenta Studio: l'AI crea ritmi per te",
+ "descrizione": "Usi il plugin AI Magenta Studio per generare 8 varianti di batteria nella traccia 1. Serve la batteria della lezione 2 sulla traccia 1.",
+ "passi": [
+  {
+   "testo": "Seleziona la traccia 2",
+   "bolla": "Clicca sul nome della traccia 2",
+   "spiega": "Magenta va su una traccia MIDI; poi manderà le clip che crea alla traccia della batteria.",
+   "target": {
+    "aid": "SessionView.Track[1].TitleBar"
+   },
+   "azione": "click",
+   "salta_se": {
+    "esiste": {
+     "aid_re": "TrackView(\\.Device\\[\\d+\\])+",
+     "name_contains": "magenta"
+    }
+   }
+  },
+  {
+   "testo": "Clicca «Tutto» nel Browser",
+   "bolla": "Clicca Tutto",
+   "spiega": "Così la ricerca guarda in tutta la libreria.",
+   "target": {
+    "sidebar": 0
+   },
+   "azione": "click",
+   "salta_se": {
+    "esiste": {
+     "aid_re": "TrackView(\\.Device\\[\\d+\\])+",
+     "name_contains": "magenta"
+    }
+   }
+  },
+  {
+   "testo": "Cerca Magenta nel Browser",
+   "bolla": "Clicca qui e scrivi: magenta",
+   "spiega": "",
+   "target": {
+    "aid": "ContentBrowser.KeywordEditorSplitter.BrowserToolbar.SearchField"
+   },
+   "azione": "click",
+   "attendi": {
+    "esiste": {
+     "ct": 50029,
+     "name_contains": "magenta",
+     "in_aid": "ContentBrowser"
+    }
+   },
+   "salta_se": {
+    "esiste": {
+     "aid_re": "TrackView(\\.Device\\[\\d+\\])+",
+     "name_contains": "magenta"
+    }
+   }
+  },
+  {
+   "testo": "Trascina Magenta Studio sulla traccia 2",
+   "bolla": "Trascina (o doppio clic)",
+   "spiega": "Il caricamento dura qualche secondo: è un'app intera dentro Ableton.",
+   "target": {
+    "ct": 50029,
+    "name_contains": "magenta",
+    "in_aid": "ContentBrowser"
+   },
+   "target2": {
+    "aid": "SessionView.Track[1].TitleBar"
+   },
+   "azione": "drag",
+   "attendi": {
+    "esiste": {
+     "aid_re": "TrackView(\\.Device\\[\\d+\\])+",
+     "name_contains": "magenta"
+    }
+   }
+  },
+  {
+   "testo": "Scegli lo strumento GENERATE",
+   "bolla": "Clicca GENERATE",
+   "spiega": "GENERATE crea frasi di 4 battute da zero, senza bisogno di darle niente.",
+   "target": {
+    "dentro": {
+     "aid_re": "TrackView(\\.Device\\[\\d+\\])+",
+     "name_contains": "magenta"
+    },
+    "box": [
+     108,
+     95,
+     206,
+     111
+    ],
+    "base": [
+     973,
+     190
+    ],
+    "etichetta": ""
+   },
+   "azione": "click"
+  },
+  {
+   "testo": "Scegli il tipo: Drums",
+   "bolla": "Clicca Drums",
+   "spiega": "Drums = ritmi di batteria. Melody = melodie (servono per un synth).",
+   "target": {
+    "dentro": {
+     "aid_re": "TrackView(\\.Device\\[\\d+\\])+",
+     "name_contains": "magenta"
+    },
+    "box": [
+     222,
+     77,
+     302,
+     103
+    ],
+    "base": [
+     973,
+     190
+    ],
+    "etichetta": ""
+   },
+   "azione": "click"
+  },
+  {
+   "testo": "Scegli dove mettere le clip: la traccia della batteria",
+   "bolla": "Choose Track → la traccia 1 (il kit)",
+   "spiega": "Apri il menu e scegli la traccia 1 col kit di batteria. Poi Avanti.",
+   "target": {
+    "dentro": {
+     "aid_re": "TrackView(\\.Device\\[\\d+\\])+",
+     "name_contains": "magenta"
+    },
+    "box": [
+     318,
+     78,
+     496,
+     104
+    ],
+    "base": [
+     973,
+     190
+    ],
+    "etichetta": ""
+   },
+   "azione": "guarda"
+  },
+  {
+   "testo": "Scegli lo slot di partenza",
+   "bolla": "Choose Clip → Slot 2",
+   "spiega": "Le clip verranno messe a partire da questo slot. Scegli Slot 2 per non toccare il tuo beat nello slot 1. Poi Avanti.",
+   "target": {
+    "dentro": {
+     "aid_re": "TrackView(\\.Device\\[\\d+\\])+",
+     "name_contains": "magenta"
+    },
+    "box": [
+     318,
+     114,
+     496,
+     140
+    ],
+    "base": [
+     973,
+     190
+    ],
+    "etichetta": ""
+   },
+   "azione": "guarda"
+  },
+  {
+   "testo": "Variations e Temperature",
+   "spiega": "Variations = quante varianti crea (8 = slot dal 2 al 9). Temperature = creatività: 1.0 normale, più alta = più strano e sorprendente. Poi Avanti.",
+   "target": {
+    "dentro": {
+     "aid_re": "TrackView(\\.Device\\[\\d+\\])+",
+     "name_contains": "magenta"
+    },
+    "box": [
+     746,
+     60,
+     930,
+     170
+    ],
+    "base": [
+     973,
+     190
+    ],
+    "etichetta": ""
+   },
+   "azione": "guarda"
+  },
+  {
+   "testo": "Premi Generate!",
+   "bolla": "Generate",
+   "spiega": "L'AI lavora qualche secondo e riempie gli slot della traccia 1 con clip chiamate «1/8 GENERATE», «2/8 GENERATE»…",
+   "target": {
+    "dentro": {
+     "aid_re": "TrackView(\\.Device\\[\\d+\\])+",
+     "name_contains": "magenta"
+    },
+    "box": [
+     522,
+     79,
+     722,
+     124
+    ],
+    "base": [
+     973,
+     190
+    ],
+    "etichetta": ""
+   },
+   "azione": "click",
+   "attendi": {
+    "esiste": {
+     "aid_re": "SessionView\\.Track\\[0\\]\\.Slot\\[\\d+\\]",
+     "name_contains": "GENERATE",
+     "pick": 0
+    }
+   }
+  },
+  {
+   "testo": "Ascolta la prima variante",
+   "bolla": "Clicca il triangolino ▶",
+   "spiega": "Lanciale una alla volta e tieni quelle che ti piacciono. Le altre le puoi cancellare (selezionale e premi Canc).",
+   "target": {
+    "dentro": {
+     "aid_re": "SessionView\\.Track\\[0\\]\\.Slot\\[\\d+\\]",
+     "name_contains": "GENERATE",
+     "pick": 0
+    },
+    "box": [
+     0,
+     0,
+     18,
+     17
+    ],
+    "base": [
+     93,
+     17
+    ]
+   },
+   "azione": "click"
+  },
+  {
+   "testo": "Gli altri strumenti di Magenta",
+   "spiega": "CONTINUE = continua un tuo beat o melodia · DRUMIFY = crea una batteria che segue il ritmo di una clip · GROOVE = rende la batteria più umana · INTERPOLATE = fonde due clip. Funzionano tutti come GENERATE: scegli traccia e clip, poi il pulsante.",
+   "target": {
+    "dentro": {
+     "aid_re": "TrackView(\\.Device\\[\\d+\\])+",
+     "name_contains": "magenta"
+    },
+    "box": [
+     108,
+     53,
+     206,
+     153
+    ],
+    "base": [
+     973,
+     190
+    ],
+    "etichetta": ""
+   },
+   "azione": "guarda"
+  },
+  {
+   "testo": "Ferma tutto",
+   "bolla": "Stop",
+   "spiega": "",
+   "target": {
+    "aid": "Transport.Stop"
+   },
+   "azione": "click"
+  }
+ ],
+ "fine": "Fatto! Hai usato l'AI per creare ritmi. Ora prova a mischiare le tue idee con le sue.",
+ "parole": [
+  "magenta",
+  "intelligenza artificiale",
+  "plugin ai",
+  "l'ai",
+  "genera",
+  "generare",
+  "generate",
+  "drumify"
+ ],
+ "pro": true
+}

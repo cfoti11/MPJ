@@ -1,0 +1,85 @@
+{
+ "titolo": "4 · Magenta Studio: AI creates rhythms for you",
+ "descrizione": "Use the Magenta Studio AI plug-in to generate 8 drum variations on track 1. You need the drums from lesson 2 on track 1.",
+ "fine": "Done! You used AI to create rhythms. Now try mixing your ideas with its ideas.",
+ "passi": [
+  {
+   "testo": "Select track 2",
+   "spiega": "Magenta goes on a MIDI track; then it sends the clips it creates to the drum track.",
+   "bolla": "Click the name of track 2",
+   "se_non_vedo": null
+  },
+  {
+   "testo": "Click «All» in the Browser",
+   "spiega": "So the search looks through the whole library.",
+   "bolla": "Click All",
+   "se_non_vedo": null
+  },
+  {
+   "testo": "Search for Magenta in the Browser",
+   "spiega": "",
+   "bolla": "Click here and type: magenta",
+   "se_non_vedo": null
+  },
+  {
+   "testo": "Drag Magenta Studio onto track 2",
+   "spiega": "Loading takes a few seconds: it's a whole app inside Ableton.",
+   "bolla": "Drag (or double-click)",
+   "se_non_vedo": null
+  },
+  {
+   "testo": "Choose the GENERATE tool",
+   "spiega": "GENERATE creates 4-bar phrases from scratch, without needing anything.",
+   "bolla": "Click GENERATE",
+   "se_non_vedo": null
+  },
+  {
+   "testo": "Choose the type: Drums",
+   "spiega": "Drums = drum rhythms. Melody = melodies (for a synth).",
+   "bolla": "Click Drums",
+   "se_non_vedo": null
+  },
+  {
+   "testo": "Choose where to put the clips: the drum track",
+   "spiega": "Open the menu and choose track 1 with the drum kit. Then Next.",
+   "bolla": "Choose Track → track 1 (the kit)",
+   "se_non_vedo": null
+  },
+  {
+   "testo": "Choose the starting slot",
+   "spiega": "Clips will be placed starting from this slot. Choose Slot 2 so your beat in slot 1 stays untouched. Then Next.",
+   "bolla": "Choose Clip → Slot 2",
+   "se_non_vedo": null
+  },
+  {
+   "testo": "Variations and Temperature",
+   "spiega": "Variations = how many variants it creates (8 = slots 2 to 9). Temperature = creativity: 1.0 normal, higher = stranger and more surprising. Then Next.",
+   "bolla": null,
+   "se_non_vedo": null
+  },
+  {
+   "testo": "Press Generate!",
+   "spiega": "The AI works for a few seconds and fills the slots of track 1 with clips called «1/8 GENERATE», «2/8 GENERATE»…",
+   "bolla": "Generate",
+   "se_non_vedo": null
+  },
+  {
+   "testo": "Listen to the first variation",
+   "spiega": "Launch them one at a time and keep the ones you like. You can delete the others (select them and press Delete).",
+   "bolla": "Click the little triangle ▶",
+   "se_non_vedo": null
+  },
+  {
+   "testo": "Magenta's other tools",
+   "spiega": "CONTINUE = continues your beat or melody · DRUMIFY = creates drums that follow a clip's rhythm · GROOVE = makes drums more human · INTERPOLATE = blends two clips. They all work like GENERATE: choose track and clip, then the button.",
+   "bolla": null,
+   "se_non_vedo": null
+  },
+  {
+   "testo": "Stop everything",
+   "spiega": "",
+   "bolla": "Stop",
+   "se_non_vedo": null
+  }
+ ]
+}

@@ -1,0 +1,43 @@
+{
+ "titolo": "6 · Der Mixer: Lautstärke, Pan, Solo, Mute",
+ "descrizione": "Du lernst die Mixer-Regler, um deine Spuren auszubalancieren.",
+ "fine": "Mixer gelernt!",
+ "passi": [
+  {
+   "testo": "Spurlautstärke",
+   "spiega": "Nach oben oder unten ziehen. Die Zahl zeigt dB: 0 dB ist das saubere Maximum, darüber kann es verzerren.",
+   "bolla": null,
+   "se_non_vedo": null
+  },
+  {
+   "testo": "Pan",
+   "spiega": "Verschiebt den Sound im Stereobild nach links oder rechts. Doppelklick zentriert ihn.",
+   "bolla": null,
+   "se_non_vedo": null
+  },
+  {
+   "testo": "An/aus (Mute)",
+   "spiega": "Die Taste mit der Zahl ist der Spur-Aktivator: aus = Spur stumm. Nochmal klicken zum Einschalten.",
+   "bolla": "Probier's: die Spur geht aus",
+   "se_non_vedo": null
+  },
+  {
+   "testo": "Solo",
+   "spiega": "S = nur diese Spur hören. Praktisch, um an einem Sound zu arbeiten.",
+   "bolla": null,
+   "se_non_vedo": null
+  },
+  {
+   "testo": "Aufnahmebereitschaft",
+   "spiega": "Der Kreis bereitet die Spur auf die Aufnahme vor (Noten oder Audio).",
+   "bolla": null,
+   "se_non_vedo": null
+  },
+  {
+   "testo": "Die Main-Spur",
+   "spiega": "Der finale Ausgang: alles läuft hier durch. Achte darauf, dass die Anzeige nicht ins Rote geht.",
+   "bolla": null,
+   "se_non_vedo": null
+  }
+ ]
+}

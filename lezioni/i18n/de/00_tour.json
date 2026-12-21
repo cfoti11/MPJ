@@ -1,0 +1,79 @@
+{
+ "titolo": "1 · Ableton in 2 Minuten kennenlernen",
+ "descrizione": "Eine geführte Tour über den Bildschirm: was jeder Bereich macht. Du erstellst nichts, schaust nur und drückst Weiter.",
+ "fine": "Tour beendet! Jetzt kennst du die wichtigsten Bereiche. Probier Lektion 2 für deinen ersten Beat.",
+ "passi": [
+  {
+   "testo": "Das ist die Transportleiste",
+   "spiega": "Hier steuerst du das Tempo, startest und stoppst die Musik und nimmst auf.",
+   "bolla": null,
+   "se_non_vedo": null
+  },
+  {
+   "testo": "Tempo (BPM)",
+   "spiega": "Die Geschwindigkeit des Songs in Schlägen pro Minute. House/Minimal meist 120–126. Ändern: mit der Maus hoch/runter ziehen oder doppelklicken und die Zahl eingeben.",
+   "bolla": null,
+   "se_non_vedo": null
+  },
+  {
+   "testo": "Metronom",
+   "spiega": "Schaltet das «Ticken» ein, das die Schläge anzeigt: nützlich beim Spielen oder Aufnehmen.",
+   "bolla": null,
+   "se_non_vedo": null
+  },
+  {
+   "testo": "Play und Stopp",
+   "spiega": "Starten und stoppen alles. Kurzbefehl: Leertaste.",
+   "bolla": null,
+   "se_non_vedo": null
+  },
+  {
+   "testo": "Der Browser",
+   "spiega": "Dein Lager: Sounds, Drums, Instrumente, Effekte, Plug-ins und Samples. Von hier ziehst du alles auf die Spuren.",
+   "bolla": null,
+   "se_non_vedo": null
+  },
+  {
+   "testo": "Die Kategorien des Browsers",
+   "spiega": "Drums = Schlagzeug-Kits · Instrumente = Synths und Sampler · Audio-Effekte = Hall, Delay, Filter… · Plug-ins = externe Plug-ins (VST).",
+   "bolla": null,
+   "se_non_vedo": null
+  },
+  {
+   "testo": "Die Session-Ansicht",
+   "spiega": "Jede Spalte ist eine Spur. Die Kästchen (Slots) enthalten Clips: Musikstücke, die im Loop laufen. Hier probierst du Ideen aus.",
+   "bolla": null,
+   "se_non_vedo": null
+  },
+  {
+   "testo": "Ein Slot",
+   "spiega": "Doppelklick auf einen leeren Slot einer MIDI-Spur = neuer Clip zum Schreiben von Noten.",
+   "bolla": null,
+   "se_non_vedo": null
+  },
+  {
+   "testo": "Der Spur-Mixer",
+   "spiega": "Lautstärke, Pan (links/rechts), Sends zu den Effekten und die Tasten: Zahl = an/aus, S = Solo, Kreis = Aufnahmebereitschaft.",
+   "bolla": null,
+   "se_non_vedo": null
+  },
+  {
+   "testo": "Die Detailansicht",
+   "spiega": "Unten siehst du Instrumente und Effekte der ausgewählten Spur oder die Noten des Clips. Shift+Tab wechselt zwischen beiden.",
+   "bolla": null,
+   "se_non_vedo": null
+  },
+  {
+   "testo": "Die Info-Ansicht (unten links)",
+   "spiega": "Goldener Tipp: fahre mit der Maus über irgendetwas und Ableton erklärt dir dort, was es ist.",
+   "bolla": null,
+   "se_non_vedo": null
+  },
+  {
+   "testo": "Computer-MIDI-Keyboard",
+   "spiega": "Eingeschaltet spielst du Instrumente mit der PC-Tastatur (A S D F G H J K). Kurzbefehl: M.",
+   "bolla": null,
+   "se_non_vedo": null
+  }
+ ]
+}

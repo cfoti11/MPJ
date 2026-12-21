@@ -1,0 +1,79 @@
+{
+ "titolo": "3 · Dein erster Synth: Drift (Bass und Melodien)",
+ "descrizione": "Du lädst den Synth Drift auf Spur 2, spielst ihn mit der Computertastatur und schreibst eine Bassline.",
+ "fine": "Super! Du hast mit einem Synth gespielt und geschrieben. In Lektion 4 erstellt die Magenta-KI Rhythmen für dich.",
+ "passi": [
+  {
+   "testo": "Wähle Spur 2",
+   "spiega": "Das Instrument kommt auf die ausgewählte Spur.",
+   "bolla": "Klicke auf den Namen von Spur 2",
+   "se_non_vedo": null
+  },
+  {
+   "testo": "Klicke im Browser auf «Alle»",
+   "spiega": "So durchsucht die Suche die ganze Library.",
+   "bolla": "Klicke auf Alle",
+   "se_non_vedo": null
+  },
+  {
+   "testo": "Klicke in die Browser-Suche",
+   "spiega": "Die Suche ist der schnellste Weg, alles zu finden (Kurzbefehl Strg+F). Tippe Drift.",
+   "bolla": "Hier klicken und Drift tippen",
+   "se_non_vedo": null
+  },
+  {
+   "testo": "Zieh Drift auf Spur 2",
+   "spiega": "Drift ist ein einfacher, warmer Synth, perfekt für Bässe und Pads.",
+   "bolla": "Zieh Drift auf Spur 2 (oder Doppelklick)",
+   "se_non_vedo": null
+  },
+  {
+   "testo": "Schalte das Computer-MIDI-Keyboard ein",
+   "spiega": "So wird deine PC-Tastatur zum Klavier.",
+   "bolla": "Einschalten (Taste M)",
+   "se_non_vedo": null
+  },
+  {
+   "testo": "Mach Spur 2 aufnahmebereit",
+   "spiega": "Eine aufnahmebereite Spur empfängt die Noten, die du spielst. Meist passiert das automatisch, wenn du sie auswählst.",
+   "bolla": "Aufnahmebereit (Kreis)",
+   "se_non_vedo": null
+  },
+  {
+   "testo": "Spiel mit der PC-Tastatur",
+   "spiega": "Drücke A S D F G H J K: das sind die weißen Tasten. W E T Z U sind die schwarzen. Y/Z senkt um eine Oktave (für Bässe zweimal), X erhöht. Probier's! Dann Weiter.",
+   "bolla": null,
+   "se_non_vedo": null
+  },
+  {
+   "testo": "Dreh an den Reglern und hör, was sich ändert",
+   "spiega": "Der Filter (Freq) macht den Klang dunkler oder heller. Die Hüllkurve (Attack/Decay/Sustain/Release) bestimmt, wie der Klang beginnt und endet. Fahre mit der Maus über einen Regler und lies die Info-Ansicht unten links.",
+   "bolla": null,
+   "se_non_vedo": null
+  },
+  {
+   "testo": "Erstelle einen Clip auf Spur 2",
+   "spiega": "Hier schreibst du die Bassline.",
+   "bolla": "Doppelklick: neuer Clip",
+   "se_non_vedo": null
+  },
+  {
+   "testo": "Zeichne ein paar Noten",
+   "spiega": "Höher = höhere Note. Für einen House-Bass probier kurze Noten auf dem Offbeat. Zum Verlängern den rechten Rand der Note ziehen. Dann Weiter.",
+   "bolla": "Mit dem Stift ins Raster klicken",
+   "se_non_vedo": null
+  },
+  {
+   "testo": "Starte Szene 1",
+   "spiega": "Der Szenen-Starter startet alle Clips dieser Zeile zusammen.",
+   "bolla": "Szene starten: Drums und Bass spielen zusammen",
+   "se_non_vedo": null
+  },
+  {
+   "testo": "Alles stoppen",
+   "spiega": "",
+   "bolla": "Stopp",
+   "se_non_vedo": null
+  }
+ ]
+}

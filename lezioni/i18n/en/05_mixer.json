@@ -1,0 +1,43 @@
+{
+ "titolo": "6 · The mixer: volume, pan, solo, mute",
+ "descrizione": "Learn the mixer controls to balance your tracks.",
+ "fine": "Mixer learned!",
+ "passi": [
+  {
+   "testo": "Track volume",
+   "spiega": "Drag up or down to raise or lower it. The number shows dB: 0 dB is the clean maximum, above it you risk distortion.",
+   "bolla": null,
+   "se_non_vedo": null
+  },
+  {
+   "testo": "Pan",
+   "spiega": "Moves the sound left or right in the stereo field. Double-click to center it.",
+   "bolla": null,
+   "se_non_vedo": null
+  },
+  {
+   "testo": "On/off (mute)",
+   "spiega": "The numbered button is the Track Activator: off = track muted. Click again to turn it back on.",
+   "bolla": "Try clicking: the track turns off",
+   "se_non_vedo": null
+  },
+  {
+   "testo": "Solo",
+   "spiega": "S = hear only this track. Useful to work on one sound at a time.",
+   "bolla": null,
+   "se_non_vedo": null
+  },
+  {
+   "testo": "Record arm",
+   "spiega": "The circle gets the track ready to record (notes from the keyboard or audio).",
+   "bolla": null,
+   "se_non_vedo": null
+  },
+  {
+   "testo": "The Main track",
+   "spiega": "It's the final output: everything goes through here. Keep an eye on the meter so it doesn't hit red.",
+   "bolla": null,
+   "se_non_vedo": null
+  }
+ ]
+}

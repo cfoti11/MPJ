@@ -1,0 +1,71 @@
+{
+ "titolo": "6 · Il mixer: volume, pan, solo, mute",
+ "descrizione": "Impari i comandi del mixer per bilanciare le tracce.",
+ "passi": [
+  {
+   "testo": "Volume della traccia",
+   "spiega": "Trascina in su o in giù per alzare o abbassare. Il numero indica i dB: 0 dB è il massimo pulito, sopra rischi di distorcere.",
+   "target": {
+    "aid_re": "SessionView\\.Track\\[\\d+\\]\\.Mixer\\.Volume",
+    "pick": 0
+   },
+   "azione": "guarda"
+  },
+  {
+   "testo": "Pan",
+   "spiega": "Sposta il suono a sinistra o a destra nello stereo. Doppio clic per rimetterlo al centro.",
+   "target": {
+    "aid_re": "SessionView\\.Track\\[\\d+\\]\\.Mixer\\.Pan",
+    "pick": 0
+   },
+   "azione": "guarda"
+  },
+  {
+   "testo": "Accendi/spegni (mute)",
+   "bolla": "Prova a cliccare: la traccia si spegne",
+   "spiega": "Il pulsante col numero è l'Attivatore: spento = traccia muta. Riclicca per riaccenderla.",
+   "target": {
+    "aid_re": "SessionView\\.Track\\[\\d+\\]\\.Mixer\\.Activator",
+    "pick": 0
+   },
+   "azione": "guarda"
+  },
+  {
+   "testo": "Solo",
+   "spiega": "S = senti solo questa traccia. Utile per lavorare su un suono alla volta.",
+   "target": {
+    "aid_re": "SessionView\\.Track\\[\\d+\\]\\.Mixer\\.Solo",
+    "pick": 0
+   },
+   "azione": "guarda"
+  },
+  {
+   "testo": "Arma registrazione",
+   "spiega": "Il cerchio prepara la traccia a registrare (note dalla tastiera o audio).",
+   "target": {
+    "aid_re": "SessionView\\.Track\\[\\d+\\]\\.Mixer\\.Arm",
+    "pick": 0
+   },
+   "azione": "guarda"
+  },
+  {
+   "testo": "La traccia Main",
+   "spiega": "È l'uscita finale: tutto passa da qui. Tieni d'occhio che il misuratore non vada nel rosso.",
+   "target": {
+    "aid": "SessionView.MainTrack.Mixer.Volume"
+   },
+   "azione": "guarda"
+  }
+ ],
+ "fine": "Mixer imparato!",
+ "parole": [
+  "mixer",
+  "volume",
+  "pan",
+  "solo",
+  "mute",
+  "bilanciare",
+  "livelli"
+ ],
+ "pro": true
+}

@@ -1,0 +1,160 @@
+{
+ "titolo": "3 · Il primo synth: Drift (basso e melodie)",
+ "descrizione": "Carichi il synth Drift sulla traccia 2, lo suoni con la tastiera del computer e scrivi un giro di basso.",
+ "passi": [
+  {
+   "testo": "Seleziona la traccia 2",
+   "bolla": "Clicca sul nome della traccia 2",
+   "spiega": "Lo strumento andrà sulla traccia selezionata.",
+   "target": {
+    "aid": "SessionView.Track[1].TitleBar"
+   },
+   "azione": "click"
+  },
+  {
+   "testo": "Clicca «Tutto» nel Browser",
+   "bolla": "Clicca Tutto",
+   "spiega": "Così la ricerca guarda in tutta la libreria.",
+   "target": {
+    "sidebar": 0
+   },
+   "azione": "click"
+  },
+  {
+   "testo": "Clicca nella ricerca del Browser",
+   "bolla": "Clicca qui e scrivi: Drift",
+   "spiega": "La ricerca è il modo più veloce per trovare qualsiasi cosa (scorciatoia Ctrl+F). Scrivi Drift.",
+   "target": {
+    "aid": "ContentBrowser.KeywordEditorSplitter.BrowserToolbar.SearchField"
+   },
+   "azione": "click",
+   "attendi": {
+    "esiste": {
+     "ct": 50029,
+     "name_contains": "Drift",
+     "in_aid": "ContentBrowser"
+    }
+   }
+  },
+  {
+   "testo": "Trascina Drift sulla traccia 2",
+   "bolla": "Trascina Drift sulla traccia 2 (o doppio clic)",
+   "spiega": "Drift è un synth semplice e caldo, perfetto per bassi e pad.",
+   "target": {
+    "name": "Drift",
+    "ct": 50029,
+    "in_aid": "ContentBrowser"
+   },
+   "target2": {
+    "aid": "SessionView.Track[1].TitleBar"
+   },
+   "azione": "drag",
+   "attendi": {
+    "esiste": {
+     "aid_re": "TrackView(\\.Device\\[\\d+\\])+",
+     "name_contains": "Drift"
+    }
+   }
+  },
+  {
+   "testo": "Accendi la Tastiera MIDI del computer",
+   "bolla": "Accendi (tasto M)",
+   "spiega": "Così la tastiera del PC diventa un pianoforte.",
+   "target": {
+    "aid": "Transport.ComputerMidiKeyboard"
+   },
+   "azione": "click"
+  },
+  {
+   "testo": "Arma la traccia 2",
+   "bolla": "Arma la traccia (cerchio)",
+   "spiega": "La traccia «armata» riceve le note che suoni. Di solito si arma da sola quando la selezioni.",
+   "target": {
+    "aid": "SessionView.Track[1].Mixer.Arm"
+   },
+   "azione": "click",
+   "salta_se": {
+    "esiste": {
+     "aid": "SessionView.Track[1].TitleBar",
+     "name_contains": "Armata"
+    }
+   }
+  },
+  {
+   "testo": "Suona con la tastiera del PC",
+   "spiega": "Premi A S D F G H J K: sono le note bianche (do re mi fa…). W E T Y U sono le nere. Z abbassa di un'ottava (per i bassi premi Z due volte), X la alza. Prova! Poi Avanti.",
+   "target": {
+    "aid_re": "TrackView(\\.Device\\[\\d+\\])+",
+    "name_contains": "Drift"
+   },
+   "azione": "guarda"
+  },
+  {
+   "testo": "Gira le manopole e senti cosa cambia",
+   "spiega": "La sezione del filtro (Freq) rende il suono più cupo o più brillante. L'inviluppo (Attack/Decay/Sustain/Release) decide come il suono nasce e muore. Passa il mouse su una manopola e leggi la Finestra Info in basso a sinistra.",
+   "target": {
+    "aid_re": "TrackView(\\.Device\\[\\d+\\])+",
+    "name_contains": "Drift"
+   },
+   "azione": "guarda"
+  },
+  {
+   "testo": "Crea una clip sulla traccia 2",
+   "bolla": "Doppio clic: nuova clip",
+   "spiega": "Qui scriverai il giro di basso.",
+   "target": {
+    "aid": "SessionView.Track[1].Slot[0]"
+   },
+   "azione": "double",
+   "attendi": {
+    "nome_contiene": [
+     {
+      "aid": "SessionView.Track[1].Slot[0]"
+     },
+     "Clip"
+    ]
+   }
+  },
+  {
+   "testo": "Disegna qualche nota",
+   "bolla": "Con la matita clicca nella griglia",
+   "spiega": "Più in alto = nota più acuta. Per un basso house prova note corte sul levare (tra un tempo e l'altro). Per allungare una nota trascina il suo bordo destro. Poi Avanti.",
+   "target": {
+    "aid": "ClipDetailView.MidiEditorSplitter.NoteEditorView.KeyTrackRackView"
+   },
+   "azione": "guarda"
+  },
+  {
+   "testo": "Fai partire la scena 1",
+   "bolla": "Lancia la scena: suonano batteria e basso insieme",
+   "spiega": "Il lanciatore della scena avvia tutte le clip della riga insieme.",
+   "target": {
+    "aid": "SessionView.MainTrack.SceneControl",
+    "pick": 0
+   },
+   "azione": "click"
+  },
+  {
+   "testo": "Ferma tutto",
+   "bolla": "Stop",
+   "spiega": "",
+   "target": {
+    "aid": "Transport.Stop"
+   },
+   "azione": "click"
+  }
+ ],
+ "fine": "Ottimo! Hai suonato e scritto con un synth. Nella lezione 4 l'AI di Magenta crea dei ritmi per te.",
+ "parole": [
+  "synth",
+  "sintetizzatore",
+  "basso",
+  "bassline",
+  "melodia",
+  "drift",
+  "tastiera",
+  "suonare",
+  "note"
+ ],
+ "pro": false
+}

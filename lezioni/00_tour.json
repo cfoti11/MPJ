@@ -1,0 +1,138 @@
+{
+ "titolo": "1 · Conosci Ableton in 2 minuti",
+ "descrizione": "Un giro guidato dello schermo: cosa fa ogni zona. Non devi creare niente, solo guardare e premere Avanti.",
+ "passi": [
+  {
+   "testo": "Questa è la barra di Trasporto",
+   "spiega": "Qui controlli il tempo del brano, avvii e fermi la musica, registri.",
+   "target": {
+    "aid": "Transport"
+   },
+   "azione": "guarda"
+  },
+  {
+   "testo": "Tempo (BPM)",
+   "spiega": "La velocità del brano in battiti al minuto. House/minimal di solito 120–126. Si cambia trascinando su/giù col mouse o con doppio clic e scrivendo il numero.",
+   "target": {
+    "aid": "Transport.Tempo"
+   },
+   "azione": "guarda"
+  },
+  {
+   "testo": "Metronomo",
+   "spiega": "Accende il «tic tac» che segna i battiti: utile quando suoni o registri.",
+   "target": {
+    "aid": "Transport.Metronome"
+   },
+   "azione": "guarda"
+  },
+  {
+   "testo": "Play e Stop",
+   "spiega": "Avviano e fermano tutto. Scorciatoia: la barra spaziatrice.",
+   "target": {
+    "aid": "Transport.Play"
+   },
+   "azione": "guarda"
+  },
+  {
+   "testo": "Il Browser",
+   "spiega": "È il tuo magazzino: suoni, batterie, strumenti, effetti, plugin e campioni. Da qui trascini le cose nelle tracce.",
+   "target": {
+    "aid": "ContentBrowser"
+   },
+   "azione": "guarda"
+  },
+  {
+   "testo": "Le categorie del Browser",
+   "spiega": "Drums = batterie · Strumenti = synth e campionatori · Effetti Audio = riverbero, delay, filtri… · Plug-in = i plugin esterni (VST).",
+   "target": {
+    "sidebar": "albero"
+   },
+   "azione": "guarda"
+  },
+  {
+   "testo": "La Vista Sessione",
+   "spiega": "Ogni colonna è una traccia. Le caselle (slot) contengono le clip: pezzi di musica che girano in loop. È il posto dove si provano le idee.",
+   "target": {
+    "aid": "SessionView"
+   },
+   "target_alt": [
+    {
+     "aid": "ArrangementView"
+    }
+   ],
+   "azione": "guarda",
+   "richiede": "nessuna"
+  },
+  {
+   "testo": "Uno slot",
+   "spiega": "Doppio clic su uno slot vuoto di una traccia MIDI = nuova clip dove scrivere note.",
+   "target": {
+    "aid": "SessionView.Track[0].Slot[0]"
+   },
+   "azione": "guarda"
+  },
+  {
+   "testo": "Il mixer della traccia",
+   "spiega": "Volume, pan (destra/sinistra), mandate agli effetti, e i tasti: numero = accendi/spegni, S = solo, cerchio = arma registrazione.",
+   "target": {
+    "aid_re": "SessionView\\.Track\\[\\d+\\]\\.Mixer",
+    "pick": 0
+   },
+   "azione": "guarda"
+  },
+  {
+   "testo": "La Vista Dettaglio",
+   "spiega": "In basso vedi gli strumenti ed effetti della traccia selezionata, oppure le note della clip. Shift+Tab passa dall'una all'altra.",
+   "target": {
+    "aid": "TrackView"
+   },
+   "target_alt": [
+    {
+     "aid": "ClipDetailView"
+    }
+   ],
+   "azione": "guarda",
+   "richiede": "nessuna"
+  },
+  {
+   "testo": "La Finestra Info (in basso a sinistra)",
+   "spiega": "Trucco d'oro: passa il mouse sopra qualsiasi cosa e lì Ableton ti spiega cos'è.",
+   "target": {
+    "dentro": {
+     "aid": "ContentBrowser"
+    },
+    "box": [
+     0,
+     1.02,
+     1,
+     1.45
+    ],
+    "base": [
+     1,
+     1
+    ]
+   },
+   "azione": "guarda"
+  },
+  {
+   "testo": "Tastiera MIDI del computer",
+   "spiega": "Accesa, puoi suonare gli strumenti con la tastiera del PC (A S D F G H J K). Tasto rapido: M.",
+   "target": {
+    "aid": "Transport.ComputerMidiKeyboard"
+   },
+   "azione": "guarda"
+  }
+ ],
+ "fine": "Giro completato! Ora conosci le zone principali. Prova la lezione 2 per fare il tuo primo beat.",
+ "parole": [
+  "interfaccia",
+  "schermo",
+  "zone",
+  "dove si trova",
+  "come funziona ableton",
+  "iniziare",
+  "principiante"
+ ],
+ "pro": false
+}

@@ -1,0 +1,130 @@
+{
+ "titolo": "5 · Effetti: filtro e riverbero",
+ "descrizione": "Aggiungi un Auto Filter alla batteria e mandi un po' di suono al riverbero con le mandate.",
+ "passi": [
+  {
+   "testo": "Seleziona la traccia 1",
+   "bolla": "Clicca sul nome della traccia 1",
+   "spiega": "L'effetto andrà su questa traccia.",
+   "target": {
+    "aid": "SessionView.Track[0].TitleBar"
+   },
+   "azione": "click"
+  },
+  {
+   "testo": "Clicca «Tutto» nel Browser",
+   "bolla": "Clicca Tutto",
+   "spiega": "Così la ricerca guarda in tutta la libreria.",
+   "target": {
+    "sidebar": 0
+   },
+   "azione": "click"
+  },
+  {
+   "testo": "Cerca Auto Filter",
+   "bolla": "Clicca qui e scrivi: auto filter",
+   "spiega": "",
+   "target": {
+    "aid": "ContentBrowser.KeywordEditorSplitter.BrowserToolbar.SearchField"
+   },
+   "azione": "click",
+   "attendi": {
+    "esiste": {
+     "name_re": "^Auto Filter$",
+     "ct": 50029,
+     "in_aid": "ContentBrowser"
+    }
+   }
+  },
+  {
+   "testo": "Trascina Auto Filter sulla traccia 1",
+   "bolla": "Trascina sulla traccia 1 (o doppio clic)",
+   "spiega": "Gli effetti si mettono in fila dopo lo strumento, da sinistra a destra.",
+   "target": {
+    "name_re": "^Auto Filter$",
+    "ct": 50029,
+    "in_aid": "ContentBrowser"
+   },
+   "target2": {
+    "aid": "SessionView.Track[0].TitleBar"
+   },
+   "azione": "drag",
+   "attendi": {
+    "esiste": {
+     "aid_re": "TrackView(\\.Device\\[\\d+\\])+",
+     "name_contains": "Auto Filter"
+    }
+   }
+  },
+  {
+   "testo": "Fai partire il beat",
+   "bolla": "Lancia la clip",
+   "spiega": "Così senti l'effetto mentre lo regoli.",
+   "target": {
+    "dentro": {
+     "aid": "SessionView.Track[0].Slot[0]"
+    },
+    "box": [
+     0,
+     0,
+     18,
+     17
+    ],
+    "base": [
+     93,
+     17
+    ]
+   },
+   "azione": "click"
+  },
+  {
+   "testo": "Muovi la frequenza del filtro",
+   "spiega": "Trascina su e giù la manopola grande della frequenza: abbassandola il suono diventa cupo e lontano, alzandola torna pieno. È il trucco classico per i break. Poi Avanti.",
+   "target": {
+    "aid_re": "TrackView(\\.Device\\[\\d+\\])+",
+    "name_contains": "Auto Filter"
+   },
+   "azione": "guarda"
+  },
+  {
+   "testo": "Manda la batteria al riverbero",
+   "bolla": "Trascina in su la mandata A",
+   "spiega": "La mandata A manda una parte del suono alla traccia A-Reverb. Più la alzi, più la batteria suona «in una stanza grande». Poco è meglio! Poi Avanti.",
+   "target": {
+    "aid": "SessionView.Track[0].Mixer.Send[0]"
+   },
+   "azione": "guarda"
+  },
+  {
+   "testo": "Il riverbero vero e proprio",
+   "bolla": "Traccia di ritorno A-Reverb",
+   "spiega": "Qui c'è il riverbero condiviso: tutte le tracce possono mandarci suono con la loro mandata A.",
+   "target": {
+    "aid": "SessionView.ReturnTrack[0].TitleBar"
+   },
+   "azione": "guarda"
+  },
+  {
+   "testo": "Ferma tutto",
+   "bolla": "Stop",
+   "spiega": "",
+   "target": {
+    "aid": "Transport.Stop"
+   },
+   "azione": "click"
+  }
+ ],
+ "fine": "Ora sai usare effetti e mandate!",
+ "parole": [
+  "effetto",
+  "effetti",
+  "riverbero",
+  "reverb",
+  "filtro",
+  "auto filter",
+  "delay",
+  "mandata",
+  "send"
+ ],
+ "pro": true
+}

@@ -1,0 +1,43 @@
+{
+ "titolo": "8 · Save and export your track",
+ "descrizione": "Save the project and export it as WAV/MP3 to listen to or play out.",
+ "fine": "Track exported! You'll find it in the folder you chose.",
+ "passi": [
+  {
+   "testo": "Open the File menu",
+   "spiega": "",
+   "bolla": "File",
+   "se_non_vedo": null
+  },
+  {
+   "testo": "Save Live Set As…",
+   "spiega": "Choose a folder and a name. From now on Ctrl+S is enough to save.",
+   "bolla": "Save Live Set As…",
+   "se_non_vedo": null
+  },
+  {
+   "testo": "Choose name and folder, then Save",
+   "spiega": "When you've saved press Next.",
+   "bolla": null,
+   "se_non_vedo": null
+  },
+  {
+   "testo": "Open the File menu again",
+   "spiega": "",
+   "bolla": "File",
+   "se_non_vedo": null
+  },
+  {
+   "testo": "Export Audio/Video…",
+   "spiega": "Shortcut: Ctrl+Shift+R.",
+   "bolla": "Export Audio/Video…",
+   "se_non_vedo": null
+  },
+  {
+   "testo": "Export settings",
+   "spiega": "Tracks: Main (the whole song). WAV 24-bit format for the best quality; you can also tick MP3. Then Export, choose folder and name. When you're done press Next.",
+   "bolla": null,
+   "se_non_vedo": null
+  }
+ ]
+}

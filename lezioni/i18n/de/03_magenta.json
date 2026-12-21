@@ -1,0 +1,85 @@
+{
+ "titolo": "4 · Magenta Studio: die KI erstellt Rhythmen für dich",
+ "descrizione": "Du nutzt das KI-Plug-in Magenta Studio, um 8 Drum-Varianten auf Spur 1 zu erzeugen. Du brauchst die Drums aus Lektion 2 auf Spur 1.",
+ "fine": "Fertig! Du hast mit KI Rhythmen erstellt. Jetzt misch deine Ideen mit ihren.",
+ "passi": [
+  {
+   "testo": "Wähle Spur 2",
+   "spiega": "Magenta kommt auf eine MIDI-Spur und schickt die erzeugten Clips dann an die Drum-Spur.",
+   "bolla": "Klicke auf den Namen von Spur 2",
+   "se_non_vedo": null
+  },
+  {
+   "testo": "Klicke im Browser auf «Alle»",
+   "spiega": "So durchsucht die Suche die ganze Library.",
+   "bolla": "Klicke auf Alle",
+   "se_non_vedo": null
+  },
+  {
+   "testo": "Suche Magenta im Browser",
+   "spiega": "",
+   "bolla": "Hier klicken und magenta tippen",
+   "se_non_vedo": null
+  },
+  {
+   "testo": "Zieh Magenta Studio auf Spur 2",
+   "spiega": "Das Laden dauert ein paar Sekunden: es ist eine ganze App in Ableton.",
+   "bolla": "Ziehen (oder Doppelklick)",
+   "se_non_vedo": null
+  },
+  {
+   "testo": "Wähle das Werkzeug GENERATE",
+   "spiega": "GENERATE erzeugt 4-taktige Phrasen aus dem Nichts.",
+   "bolla": "Klicke auf GENERATE",
+   "se_non_vedo": null
+  },
+  {
+   "testo": "Wähle den Typ: Drums",
+   "spiega": "Drums = Schlagzeug-Rhythmen. Melody = Melodien (für einen Synth).",
+   "bolla": "Klicke auf Drums",
+   "se_non_vedo": null
+  },
+  {
+   "testo": "Wähle, wohin die Clips kommen: die Drum-Spur",
+   "spiega": "Öffne das Menü und wähle Spur 1 mit dem Drum-Kit. Dann Weiter.",
+   "bolla": "Choose Track → Spur 1 (das Kit)",
+   "se_non_vedo": null
+  },
+  {
+   "testo": "Wähle den Start-Slot",
+   "spiega": "Die Clips werden ab diesem Slot eingefügt. Wähle Slot 2, damit dein Beat in Slot 1 bleibt. Dann Weiter.",
+   "bolla": "Choose Clip → Slot 2",
+   "se_non_vedo": null
+  },
+  {
+   "testo": "Variations und Temperature",
+   "spiega": "Variations = wie viele Varianten (8 = Slots 2 bis 9). Temperature = Kreativität: 1.0 normal, höher = verrückter und überraschender. Dann Weiter.",
+   "bolla": null,
+   "se_non_vedo": null
+  },
+  {
+   "testo": "Drücke Generate!",
+   "spiega": "Die KI arbeitet ein paar Sekunden und füllt die Slots von Spur 1 mit Clips namens «1/8 GENERATE», «2/8 GENERATE»…",
+   "bolla": "Generate",
+   "se_non_vedo": null
+  },
+  {
+   "testo": "Hör dir die erste Variante an",
+   "spiega": "Starte sie einzeln und behalte die, die dir gefallen. Die anderen kannst du löschen (auswählen und Entf drücken).",
+   "bolla": "Klicke auf das kleine Dreieck ▶",
+   "se_non_vedo": null
+  },
+  {
+   "testo": "Die anderen Magenta-Werkzeuge",
+   "spiega": "CONTINUE = setzt deinen Beat oder deine Melodie fort · DRUMIFY = erzeugt Drums, die dem Rhythmus eines Clips folgen · GROOVE = macht Drums menschlicher · INTERPOLATE = verschmilzt zwei Clips. Alle funktionieren wie GENERATE.",
+   "bolla": null,
+   "se_non_vedo": null
+  },
+  {
+   "testo": "Alles stoppen",
+   "spiega": "",
+   "bolla": "Stopp",
+   "se_non_vedo": null
+  }
+ ]
+}

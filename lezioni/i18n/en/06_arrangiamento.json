@@ -1,0 +1,43 @@
+{
+ "titolo": "7 · From Session to Arrangement",
+ "descrizione": "Switch to Arrangement View, where ideas become a complete song from start to finish.",
+ "fine": "Now you know how to turn ideas into a song!",
+ "passi": [
+  {
+   "testo": "Press the Tab key",
+   "spiega": "First click once on an empty area of Ableton, then press Tab: you switch to Arrangement View.",
+   "bolla": null,
+   "se_non_vedo": null
+  },
+  {
+   "testo": "This is Arrangement View",
+   "spiega": "Time flows from left to right, like a video. Each row is a track (the same as in Session).",
+   "bolla": null,
+   "se_non_vedo": null
+  },
+  {
+   "testo": "Record the Session into the Arrangement",
+   "spiega": "The easiest way: turn on this button, go back to Session (Tab) and launch clips/scenes like a performance. Ableton writes everything into the timeline.",
+   "bolla": "Arrangement Record",
+   "se_non_vedo": null
+  },
+  {
+   "testo": "Automation Mode",
+   "spiega": "Shows automation lines: you draw how a parameter changes over time (e.g. a filter slowly opening). Shortcut: A.",
+   "bolla": null,
+   "se_non_vedo": null
+  },
+  {
+   "testo": "Arrangement Loop",
+   "spiega": "Repeats a section of the song while you work on it.",
+   "bolla": null,
+   "se_non_vedo": null
+  },
+  {
+   "testo": "Go back to Session with Tab",
+   "spiega": "Press Tab again.",
+   "bolla": null,
+   "se_non_vedo": null
+  }
+ ]
+}

@@ -1,0 +1,247 @@
+{
+ "titolo": "2 · Il tuo primo beat (Drum Rack)",
+ "descrizione": "Carichi una batteria, crei una clip e disegni cassa, rullante e charleston. Alla fine il beat suona in loop.",
+ "passi": [
+  {
+   "testo": "Apri il menu File",
+   "bolla": "Clicca su File",
+   "spiega": "Partiamo da un progetto pulito, così sai sempre dove sono le cose.",
+   "target": {
+    "menubar": 0
+   },
+   "azione": "click",
+   "salta_se": {
+    "tutti": [
+     {
+      "esiste": {
+       "aid": "SessionView.Track[0].TitleBar",
+       "name_re": "^1-MIDI"
+      }
+     },
+     {
+      "esiste": {
+       "aid": "SessionView.Track[1].TitleBar",
+       "name_re": "^2-MIDI"
+      }
+     },
+     {
+      "non_esiste": {
+       "aid": "SessionView.Track[0].Slot[0]",
+       "name_contains": "Clip"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "testo": "Clicca «Nuovo Live Set»",
+   "bolla": "Nuovo Live Set",
+   "spiega": "Se Ableton chiede di salvare il progetto vecchio, scegli «No» (oppure «Sì» se ti serve).",
+   "target": {
+    "aid": "706",
+    "ct": 50011
+   },
+   "azione": "click",
+   "attendi": {
+    "tutti": [
+     {
+      "esiste": {
+       "aid": "SessionView.Track[0].TitleBar",
+       "name_re": "^1-MIDI"
+      }
+     },
+     {
+      "esiste": {
+       "aid": "SessionView.Track[1].TitleBar",
+       "name_re": "^2-MIDI"
+      }
+     },
+     {
+      "non_esiste": {
+       "aid": "SessionView.Track[0].Slot[0]",
+       "name_contains": "Clip"
+      }
+     }
+    ]
+   },
+   "salta_se": {
+    "tutti": [
+     {
+      "esiste": {
+       "aid": "SessionView.Track[0].TitleBar",
+       "name_re": "^1-MIDI"
+      }
+     },
+     {
+      "esiste": {
+       "aid": "SessionView.Track[1].TitleBar",
+       "name_re": "^2-MIDI"
+      }
+     },
+     {
+      "non_esiste": {
+       "aid": "SessionView.Track[0].Slot[0]",
+       "name_contains": "Clip"
+      }
+     }
+    ]
+   },
+   "target_alt": [
+    {
+     "name_any": [
+      "No",
+      "Nein",
+      "Non"
+     ],
+     "ct": 50000,
+     "bolla": "Clicca «No» per non salvare (oppure «Sì» se ti serve)"
+    }
+   ],
+   "se_non_vedo": "Apri prima il menu File in alto a sinistra."
+  },
+  {
+   "testo": "Apri la categoria Drums",
+   "bolla": "Clicca Drums",
+   "spiega": "Qui ci sono i kit di batteria pronti.",
+   "target": {
+    "sidebar": 2
+   },
+   "azione": "click"
+  },
+  {
+   "testo": "Trascina un kit sulla traccia 1-MIDI",
+   "bolla": "Trascina questo kit sulla traccia 1 (o doppio clic)",
+   "spiega": "Tieni premuto il mouse sul kit e trascinalo sul nome della traccia 1-MIDI. Puoi anche fare doppio clic sul kit: si carica sulla traccia selezionata. Clicca una volta su un kit per ascoltarne l'anteprima.",
+   "target": {
+    "name_re": "Kit\\.adg$",
+    "ct": 50029,
+    "in_aid": "ContentBrowser"
+   },
+   "target2": {
+    "aid": "SessionView.Track[0].TitleBar"
+   },
+   "azione": "drag",
+   "attendi": {
+    "esiste": {
+     "aid_re": "TrackView(\\.Device\\[\\d+\\])+",
+     "name_contains": "Drum Rack"
+    }
+   },
+   "se_non_vedo": "Apri la categoria Drums nel Browser a sinistra."
+  },
+  {
+   "testo": "Ascolta i suoni del kit",
+   "spiega": "Questo è il Drum Rack: ogni quadratino (pad) è un suono. Clicca i pad per sentirli: Kick = cassa, Snare = rullante, Clap = battito di mani, Hihat = charleston.",
+   "target": {
+    "aid_re": "TrackView(\\.Device\\[\\d+\\])+",
+    "name_contains": "Drum Rack"
+   },
+   "azione": "guarda"
+  },
+  {
+   "testo": "Doppio clic sul primo slot della traccia 1",
+   "bolla": "Doppio clic qui: nuova clip",
+   "spiega": "Crei una clip MIDI vuota di 1 battuta, dove scrivere il ritmo.",
+   "target": {
+    "aid": "SessionView.Track[0].Slot[0]"
+   },
+   "azione": "double",
+   "attendi": {
+    "nome_contiene": [
+     {
+      "aid": "SessionView.Track[0].Slot[0]"
+     },
+     "Clip"
+    ]
+   }
+  },
+  {
+   "testo": "Attiva la Modalità Disegno",
+   "bolla": "Clicca la matita (tasto B)",
+   "spiega": "Con la matita ogni clic nella griglia aggiunge una nota; cliccando su una nota esistente la togli.",
+   "target": {
+    "aid": "Transport.DrawMode"
+   },
+   "azione": "click"
+  },
+  {
+   "testo": "Disegna la cassa sui 4 tempi",
+   "bolla": "Nella riga «Kick» clicca sui 4 tempi",
+   "spiega": "Trova la riga che si chiama Kick (cassa): se non la vedi, scorri con la rotellina del mouse sopra i nomi a sinistra. Se l'editor è piccolo, trascina in su la linea che lo separa dalla parte di sopra. Clicca sulla prima casella di ogni tempo: 1, 1.2, 1.3, 1.4 (le linee verticali più marcate). È il classico «four on the floor» della house. Poi premi Avanti.",
+   "target": {
+    "aid": "ClipDetailView.MidiEditorSplitter.NoteEditorView.KeyTrackRackView"
+   },
+   "azione": "guarda"
+  },
+  {
+   "testo": "Aggiungi rullante o clap sul 2 e sul 4",
+   "bolla": "Riga Snare/Clap: tempi 2 e 4",
+   "spiega": "Nella riga Snare (o Clap) clicca sul secondo e sul quarto tempo (1.2 e 1.4). Poi Avanti.",
+   "target": {
+    "aid": "ClipDetailView.MidiEditorSplitter.NoteEditorView.KeyTrackRackView"
+   },
+   "azione": "guarda"
+  },
+  {
+   "testo": "Aggiungi il charleston in levare",
+   "bolla": "Riga Hihat: tra un tempo e l'altro",
+   "spiega": "Nella riga Hihat clicca a metà tra un tempo e l'altro (le caselle subito dopo ogni cassa, in mezzo). Dà il groove. Poi Avanti.",
+   "target": {
+    "aid": "ClipDetailView.MidiEditorSplitter.NoteEditorView.KeyTrackRackView"
+   },
+   "azione": "guarda"
+  },
+  {
+   "testo": "Fai partire la clip",
+   "bolla": "Clicca il triangolino ▶",
+   "spiega": "Il triangolino a sinistra della clip la lancia. Gira in loop finché non la fermi.",
+   "target": {
+    "dentro": {
+     "aid": "SessionView.Track[0].Slot[0]"
+    },
+    "box": [
+     0,
+     0,
+     18,
+     17
+    ],
+    "base": [
+     93,
+     17
+    ]
+   },
+   "azione": "click"
+  },
+  {
+   "testo": "Ascolta e correggi",
+   "spiega": "Mentre suona puoi aggiungere o togliere note con la matita: il cambiamento si sente subito. Quando ti piace premi Avanti.",
+   "target": {
+    "aid": "ClipDetailView.MidiEditorSplitter.NoteEditorView.KeyTrackRackView"
+   },
+   "azione": "guarda"
+  },
+  {
+   "testo": "Ferma tutto",
+   "bolla": "Stop (o barra spaziatrice)",
+   "spiega": "Stop ferma la musica.",
+   "target": {
+    "aid": "Transport.Stop"
+   },
+   "azione": "click"
+  }
+ ],
+ "fine": "Hai fatto il tuo primo beat! Prossimo passo: la lezione 3 con il synth Drift.",
+ "parole": [
+  "batteria",
+  "beat",
+  "drum",
+  "ritmo",
+  "cassa",
+  "kick",
+  "rullante",
+  "charleston",
+  "hihat",
+  "drum rack"
+ ],
+ "pro": false
+}

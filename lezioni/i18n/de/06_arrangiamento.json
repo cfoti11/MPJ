@@ -1,0 +1,43 @@
+{
+ "titolo": "7 · Von der Session zum Arrangement",
+ "descrizione": "Du wechselst in die Arrangement-Ansicht, wo aus Ideen ein kompletter Song wird.",
+ "fine": "Jetzt weißt du, wie aus Ideen ein Song wird!",
+ "passi": [
+  {
+   "testo": "Drücke die Tab-Taste",
+   "spiega": "Klicke zuerst einmal auf eine leere Stelle in Ableton, dann Tab: du wechselst in die Arrangement-Ansicht.",
+   "bolla": null,
+   "se_non_vedo": null
+  },
+  {
+   "testo": "Das ist die Arrangement-Ansicht",
+   "spiega": "Die Zeit läuft von links nach rechts, wie ein Video. Jede Zeile ist eine Spur (dieselben wie in der Session).",
+   "bolla": null,
+   "se_non_vedo": null
+  },
+  {
+   "testo": "Session ins Arrangement aufnehmen",
+   "spiega": "Am einfachsten: diese Taste einschalten, zurück zur Session (Tab) und Clips/Szenen wie bei einer Performance starten. Ableton schreibt alles in die Zeitleiste.",
+   "bolla": "Arrangement-Aufnahme",
+   "se_non_vedo": null
+  },
+  {
+   "testo": "Automationsmodus",
+   "spiega": "Zeigt die Automationslinien: du zeichnest, wie sich ein Parameter über die Zeit ändert (z. B. ein Filter, der sich langsam öffnet). Kurzbefehl: A.",
+   "bolla": null,
+   "se_non_vedo": null
+  },
+  {
+   "testo": "Arrangement-Loop",
+   "spiega": "Wiederholt einen Teil des Songs, während du daran arbeitest.",
+   "bolla": null,
+   "se_non_vedo": null
+  },
+  {
+   "testo": "Mit Tab zurück zur Session",
+   "spiega": "Drücke nochmal Tab.",
+   "bolla": null,
+   "se_non_vedo": null
+  }
+ ]
+}

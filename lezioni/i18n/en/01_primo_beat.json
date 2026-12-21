@@ -1,0 +1,86 @@
+{
+ "titolo": "2 · Your first beat (Drum Rack)",
+ "descrizione": "Load a drum kit, create a clip and draw kick, snare and hi-hat. At the end the beat plays in a loop.",
+ "fine": "You made your first beat! Next step: lesson 3 with the Drift synth.",
+ "bolla_alt": "Click «No» to not save (or «Yes» if you need it)",
+ "passi": [
+  {
+   "testo": "Open the File menu",
+   "spiega": "Let's start from a clean project, so you always know where things are.",
+   "bolla": "Click File",
+   "se_non_vedo": null
+  },
+  {
+   "testo": "Click «New Live Set»",
+   "spiega": "If Ableton asks to save the old project, choose «No» (or «Yes» if you need it).",
+   "bolla": "New Live Set",
+   "se_non_vedo": "First open the File menu at the top left."
+  },
+  {
+   "testo": "Open the Drums category",
+   "spiega": "Ready-made drum kits are here.",
+   "bolla": "Click Drums",
+   "se_non_vedo": null
+  },
+  {
+   "testo": "Drag a kit onto track 1-MIDI",
+   "spiega": "Hold the mouse on the kit and drag it onto the name of track 1-MIDI. You can also double-click the kit: it loads onto the selected track. Click a kit once to preview it.",
+   "bolla": "Drag this kit onto track 1 (or double-click)",
+   "se_non_vedo": "Open the Drums category in the Browser on the left."
+  },
+  {
+   "testo": "Listen to the kit sounds",
+   "spiega": "This is the Drum Rack: each square (pad) is a sound. Click the pads to hear them: Kick, Snare, Clap, Hihat.",
+   "bolla": null,
+   "se_non_vedo": null
+  },
+  {
+   "testo": "Double-click the first slot of track 1",
+   "spiega": "You create an empty 1-bar MIDI clip to write the rhythm in.",
+   "bolla": "Double-click here: new clip",
+   "se_non_vedo": null
+  },
+  {
+   "testo": "Turn on Draw Mode",
+   "spiega": "With the pencil every click in the grid adds a note; clicking an existing note removes it.",
+   "bolla": "Click the pencil (B key)",
+   "se_non_vedo": null
+  },
+  {
+   "testo": "Draw the kick on the 4 beats",
+   "spiega": "Find the row called Kick: if you can't see it, scroll with the mouse wheel over the names on the left. If the editor is small, drag up the line that separates it from the top part. Click the first box of each beat: 1, 1.2, 1.3, 1.4 (the stronger vertical lines). It's the classic house «four on the floor». Then press Next.",
+   "bolla": "In the «Kick» row click the 4 beats",
+   "se_non_vedo": null
+  },
+  {
+   "testo": "Add snare or clap on 2 and 4",
+   "spiega": "In the Snare (or Clap) row click the second and fourth beat (1.2 and 1.4). Then Next.",
+   "bolla": "Snare/Clap row: beats 2 and 4",
+   "se_non_vedo": null
+  },
+  {
+   "testo": "Add the off-beat hi-hat",
+   "spiega": "In the Hihat row click halfway between the beats (the boxes in the middle, right after each kick). It gives the groove. Then Next.",
+   "bolla": "Hihat row: between the beats",
+   "se_non_vedo": null
+  },
+  {
+   "testo": "Start the clip",
+   "spiega": "The little triangle on the left of the clip launches it. It loops until you stop it.",
+   "bolla": "Click the little triangle ▶",
+   "se_non_vedo": null
+  },
+  {
+   "testo": "Listen and adjust",
+   "spiega": "While it plays you can add or remove notes with the pencil: you hear the change immediately. When you like it press Next.",
+   "bolla": null,
+   "se_non_vedo": null
+  },
+  {
+   "testo": "Stop everything",
+   "spiega": "Stop stops the music.",
+   "bolla": "Stop (or space bar)",
+   "se_non_vedo": null
+  }
+ ]
+}

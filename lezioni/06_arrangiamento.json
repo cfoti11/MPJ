@@ -1,0 +1,75 @@
+{
+ "titolo": "7 · Dalla Sessione all'Arrangiamento",
+ "descrizione": "Passi alla vista Arrangiamento, dove le idee diventano un brano completo dall'inizio alla fine.",
+ "passi": [
+  {
+   "testo": "Premi il tasto Tab",
+   "spiega": "Prima clicca una volta su una zona vuota di Ableton, poi premi Tab: passi alla vista Arrangiamento.",
+   "target": {
+    "aid": "SessionView"
+   },
+   "azione": "guarda",
+   "attendi": {
+    "esiste": {
+     "aid": "ArrangementView"
+    }
+   }
+  },
+  {
+   "testo": "Questa è la vista Arrangiamento",
+   "spiega": "Il tempo scorre da sinistra a destra, come in un video. Ogni riga è una traccia (le stesse della Sessione).",
+   "target": {
+    "aid": "ArrangementView"
+   },
+   "azione": "guarda"
+  },
+  {
+   "testo": "Registrare la Sessione nell'Arrangiamento",
+   "bolla": "Registrazione dell'Arrangiamento",
+   "spiega": "Il modo più semplice: attivi questo pulsante, torni in Sessione (Tab) e lanci le clip/scene come una performance. Ableton scrive tutto nella linea del tempo.",
+   "target": {
+    "aid": "Transport.GlobalRecord"
+   },
+   "azione": "guarda"
+  },
+  {
+   "testo": "Modalità Automazione",
+   "spiega": "Mostra le linee di automazione: disegni come cambia un parametro nel tempo (es. il filtro che si apre piano piano). Tasto rapido: A.",
+   "target": {
+    "aid": "ArrangementView.AutomationModeButton"
+   },
+   "azione": "guarda"
+  },
+  {
+   "testo": "Loop dell'Arrangiamento",
+   "spiega": "Fa ripetere una zona del brano mentre ci lavori.",
+   "target": {
+    "aid": "Transport.SongLoopSwitch"
+   },
+   "azione": "guarda"
+  },
+  {
+   "testo": "Torna in Sessione con Tab",
+   "spiega": "Premi di nuovo Tab.",
+   "target": {
+    "aid": "ArrangementView"
+   },
+   "azione": "guarda",
+   "attendi": {
+    "esiste": {
+     "aid": "SessionView"
+    }
+   }
+  }
+ ],
+ "fine": "Ora sai passare dalle idee al brano!",
+ "parole": [
+  "arrangiamento",
+  "brano completo",
+  "struttura",
+  "automazione",
+  "timeline",
+  "linea del tempo"
+ ],
+ "pro": true
+}

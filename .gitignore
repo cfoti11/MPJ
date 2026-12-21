@@ -1,0 +1,31 @@
+# ===== SEGRETI: non devono MAI finire su GitHub =====
+tools/licenze/
+dati/
+impostazioni.json
+*.key
+.env
+
+# ===== File personali, log e test locali =====
+venv/
+__pycache__/
+*.pyc
+@AutomationLog.txt
+errore.txt
+Jarvis Musica.bat
+MPJ.bat
+tools/debug.flag
+tools/stato.json
+tools/cmd.json
+tools/*.txt
+tools/*.err
+tools/*.png
+tools/*.html
+tools/*_log.txt
+
+# ===== Risultati della build (si ricreano con build.bat) =====
+build_tools/dist/
+build_tools/work/
+build_tools/*.zip
+build_tools/*.spec
+build_tools/build_log.txt
+build_tools/Output/

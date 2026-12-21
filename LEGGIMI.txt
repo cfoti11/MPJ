@@ -1,0 +1,69 @@
+MPJ — il tuo assistente per Ableton Live
+=====================================
+
+AVVIARE
+  1. Apri Ableton Live.
+  2. Doppio clic su "MPJ.bat" sul Desktop (oppure "Avvia MPJ" in Documenti\MPJMusica).
+  3. Si apre il pannello di MPJ in basso a destra.
+
+LEZIONI (scheda "Lezioni")
+  Scegli una lezione e premi "Inizia la lezione".
+  MPJ illumina in azzurro il tasto da cliccare e scrive cosa fare.
+  Quando hai fatto il passo, MPJ passa da solo al successivo.
+  Se devi trascinare qualcosa, vedi una freccia dall'azzurro (cosa prendere) al fucsia (dove lasciarlo).
+  Nei passi "guarda" premi Avanti quando hai letto/provato.
+  ◀ Indietro · ⟳ Ripeti · Salta ▶ · ✕ chiude la lezione.
+
+  1 Conosci Ableton · 2 Primo beat (Drum Rack) · 3 Synth Drift · 4 Magenta Studio (AI)
+  5 Effetti (filtro, riverbero) · 6 Mixer · 7 Arrangiamento · 8 Salvare ed esportare
+
+CHIEDI (scheda "Chiedi")
+  Scrivi una domanda in italiano, es.:
+    - come metto un compressore sulla traccia 2?   → MPJ ti illumina i tasti
+    - come aggiungo una nuova traccia audio?
+    - cos'è il sidechain?                           → risposta immediata
+  Le domande più comuni hanno risposte e guide scritte apposta (sicure).
+  Per le altre risponde l'AI locale (Ollama, gira sul tuo PC, senza internet).
+  Se c'è una lezione adatta compare il pulsante "Lezione pronta".
+
+USARE GEMINI COME CERVELLO (gratis)
+  1. Vai su aistudio.google.com/apikey, accedi con Google e premi "Create API key". Copia la chiave.
+  2. In MPJ: Impostazioni → Cervello: "Gemini di Google" → incolla la chiave → "Salva la chiave e prova".
+  3. MPJ sceglie da solo il modello Flash più nuovo disponibile. Se raggiungi il limite gratuito prova un altro modello Flash.
+
+USARE CLAUDE COME CERVELLO (consigliato, il più preciso)
+  1. Vai su console.anthropic.com, accedi, apri "API keys" e crea una chiave (inizia con sk-ant-).
+     Serve un piccolo credito prepagato: si paga a consumo, separato dall'abbonamento Claude.
+  2. In MPJ: Impostazioni → incolla la chiave → "Salva la chiave e prova".
+  3. Da quel momento MPJ guarda lo schermo di Ableton e ti crea guide con i tasti illuminati per qualsiasi domanda.
+  La chiave resta solo sul tuo PC, cifrata. Puoi tornare all'AI locale quando vuoi.
+
+PARLARE CON MPJ (voce)
+  Nella scheda "Chiedi" premi 🎤 e parla. MPJ si ferma da solo quando smetti di parlare
+  (oppure ripremi il tasto), scrive la domanda e risponde come al solito.
+  Serve la chiave Gemini (anche se usi Claude come cervello).
+
+IMPOSTAZIONI
+  - "MPJ parla": legge i passi ad alta voce (voce italiana di Windows).
+  - Modello AI: qwen2.5:14b (più preciso, consigliato) o qwen2.5:7b (più veloce).
+  Ollama deve essere aperto per la scheda "Chiedi".
+
+AGGIUNGERE LEZIONI
+  Le lezioni sono file .json nella cartella "lezioni".
+  tools\genera_lezioni.py le rigenera tutte.
+
+PROBLEMI
+  - L'illuminazione non si vede: porta Ableton in primo piano (deve essere la finestra attiva).
+  - "Non vedo il tasto": forse è nascosto (vista sbagliata o ricerca del Browser attiva): MPJ di solito te lo dice.
+  - Se MPJ si chiude da solo, guarda il file errore.txt in questa cartella.
+
+DATI E SEGNALAZIONI
+  Impostazioni, chiavi (cifrate) e registro errori:
+    - versione installata (MPJ.exe): %APPDATA%\MPJ
+    - versione di sviluppo (MPJ.bat / mpj.py): cartella "dati" del progetto
+  (Impostazioni → "Apri la cartella dei dati").
+  Le segnalazioni anonime si attivano/disattivano in Impostazioni. Dettagli in PRIVACY.md.
+
+CREARE LA VERSIONE INSTALLABILE (per altri PC)
+  Doppio clic su build_tools\build.bat: crea build_tools\dist\MPJ\MPJ.exe e build_tools\MPJ-windows.zip.
+  Se è installato Inno Setup 6 crea anche build_tools\MPJ-Setup.exe.

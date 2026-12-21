@@ -1,0 +1,67 @@
+{
+ "titolo": "8 · Salvare ed esportare il brano",
+ "descrizione": "Salvi il progetto e lo esporti in WAV/MP3 da ascoltare o portare in console.",
+ "passi": [
+  {
+   "testo": "Apri il menu File",
+   "bolla": "File",
+   "spiega": "",
+   "target": {
+    "menubar": 0
+   },
+   "azione": "click"
+  },
+  {
+   "testo": "Salva Live Set come…",
+   "bolla": "Salva Live Set come…",
+   "spiega": "Scegli una cartella e un nome. Da ora in poi basta Ctrl+S per salvare.",
+   "target": {
+    "aid": "718",
+    "ct": 50011
+   },
+   "azione": "click"
+  },
+  {
+   "testo": "Scegli nome e cartella, poi Salva",
+   "spiega": "Quando hai salvato premi Avanti.",
+   "target": null,
+   "azione": "guarda"
+  },
+  {
+   "testo": "Apri di nuovo il menu File",
+   "bolla": "File",
+   "spiega": "",
+   "target": {
+    "menubar": 0
+   },
+   "azione": "click"
+  },
+  {
+   "testo": "Esporta Audio/Video…",
+   "bolla": "Esporta Audio/Video…",
+   "spiega": "Scorciatoia: Ctrl+Shift+R.",
+   "target": {
+    "aid": "724",
+    "ct": 50011
+   },
+   "azione": "click"
+  },
+  {
+   "testo": "Impostazioni di esportazione",
+   "spiega": "Tracce: Main (tutto il brano). Formato WAV a 24 bit per la qualità massima; puoi anche spuntare MP3. Poi Esporta, scegli la cartella e il nome. Quando hai finito premi Avanti.",
+   "target": null,
+   "azione": "guarda"
+  }
+ ],
+ "fine": "Brano esportato! Lo trovi nella cartella che hai scelto.",
+ "parole": [
+  "salvare",
+  "salva",
+  "esportare",
+  "esporta",
+  "wav",
+  "mp3",
+  "bounce"
+ ],
+ "pro": true
+}

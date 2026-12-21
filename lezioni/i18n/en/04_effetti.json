@@ -1,0 +1,61 @@
+{
+ "titolo": "5 · Effects: filter and reverb",
+ "descrizione": "Add an Auto Filter to the drums and send some sound to the reverb with the sends.",
+ "fine": "Now you know how to use effects and sends!",
+ "passi": [
+  {
+   "testo": "Select track 1",
+   "spiega": "The effect will go on this track.",
+   "bolla": "Click the name of track 1",
+   "se_non_vedo": null
+  },
+  {
+   "testo": "Click «All» in the Browser",
+   "spiega": "So the search looks through the whole library.",
+   "bolla": "Click All",
+   "se_non_vedo": null
+  },
+  {
+   "testo": "Search for Auto Filter",
+   "spiega": "",
+   "bolla": "Click here and type: auto filter",
+   "se_non_vedo": null
+  },
+  {
+   "testo": "Drag Auto Filter onto track 1",
+   "spiega": "Effects line up after the instrument, from left to right.",
+   "bolla": "Drag onto track 1 (or double-click)",
+   "se_non_vedo": null
+  },
+  {
+   "testo": "Start the beat",
+   "spiega": "So you hear the effect while you adjust it.",
+   "bolla": "Launch the clip",
+   "se_non_vedo": null
+  },
+  {
+   "testo": "Move the filter frequency",
+   "spiega": "Drag the big frequency knob up and down: lower makes the sound dark and distant, higher brings it back. It's the classic trick for breaks. Then Next.",
+   "bolla": null,
+   "se_non_vedo": null
+  },
+  {
+   "testo": "Send the drums to the reverb",
+   "spiega": "Send A sends part of the sound to the A-Reverb track. The higher it is, the more the drums sound «in a big room». Less is more! Then Next.",
+   "bolla": "Drag send A up",
+   "se_non_vedo": null
+  },
+  {
+   "testo": "The actual reverb",
+   "spiega": "Here's the shared reverb: all tracks can send sound to it with their send A.",
+   "bolla": "Return track A-Reverb",
+   "se_non_vedo": null
+  },
+  {
+   "testo": "Stop everything",
+   "spiega": "",
+   "bolla": "Stop",
+   "se_non_vedo": null
+  }
+ ]
+}

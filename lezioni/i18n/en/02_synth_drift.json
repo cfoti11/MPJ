@@ -1,0 +1,79 @@
+{
+ "titolo": "3 · Your first synth: Drift (bass and melodies)",
+ "descrizione": "Load the Drift synth on track 2, play it with the computer keyboard and write a bassline.",
+ "fine": "Great! You played and wrote with a synth. In lesson 4 the Magenta AI creates rhythms for you.",
+ "passi": [
+  {
+   "testo": "Select track 2",
+   "spiega": "The instrument will go on the selected track.",
+   "bolla": "Click the name of track 2",
+   "se_non_vedo": null
+  },
+  {
+   "testo": "Click «All» in the Browser",
+   "spiega": "So the search looks through the whole library.",
+   "bolla": "Click All",
+   "se_non_vedo": null
+  },
+  {
+   "testo": "Click the Browser search",
+   "spiega": "Search is the fastest way to find anything (shortcut Ctrl+F). Type Drift.",
+   "bolla": "Click here and type: Drift",
+   "se_non_vedo": null
+  },
+  {
+   "testo": "Drag Drift onto track 2",
+   "spiega": "Drift is a simple, warm synth, perfect for basses and pads.",
+   "bolla": "Drag Drift onto track 2 (or double-click)",
+   "se_non_vedo": null
+  },
+  {
+   "testo": "Turn on the Computer MIDI Keyboard",
+   "spiega": "This turns your PC keyboard into a piano.",
+   "bolla": "Turn on (M key)",
+   "se_non_vedo": null
+  },
+  {
+   "testo": "Arm track 2",
+   "spiega": "An «armed» track receives the notes you play. Usually it arms itself when you select it.",
+   "bolla": "Arm the track (circle)",
+   "se_non_vedo": null
+  },
+  {
+   "testo": "Play with your PC keyboard",
+   "spiega": "Press A S D F G H J K: these are the white keys. W E T Y U are the black keys. Z goes down an octave (for basses press Z twice), X goes up. Try it! Then Next.",
+   "bolla": null,
+   "se_non_vedo": null
+  },
+  {
+   "testo": "Turn the knobs and hear what changes",
+   "spiega": "The filter section (Freq) makes the sound darker or brighter. The envelope (Attack/Decay/Sustain/Release) decides how the sound starts and ends. Hover over a knob and read the Info View at the bottom left.",
+   "bolla": null,
+   "se_non_vedo": null
+  },
+  {
+   "testo": "Create a clip on track 2",
+   "spiega": "Here you'll write the bassline.",
+   "bolla": "Double-click: new clip",
+   "se_non_vedo": null
+  },
+  {
+   "testo": "Draw some notes",
+   "spiega": "Higher = higher note. For a house bass try short notes on the off-beat (between the beats). To lengthen a note drag its right edge. Then Next.",
+   "bolla": "With the pencil click in the grid",
+   "se_non_vedo": null
+  },
+  {
+   "testo": "Launch scene 1",
+   "spiega": "The scene launcher starts all the clips in that row together.",
+   "bolla": "Launch the scene: drums and bass play together",
+   "se_non_vedo": null
+  },
+  {
+   "testo": "Stop everything",
+   "spiega": "",
+   "bolla": "Stop",
+   "se_non_vedo": null
+  }
+ ]
+}
