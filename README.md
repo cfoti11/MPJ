@@ -4,6 +4,7 @@
 
 
 https://github.com/user-attachments/assets/2f2cbbf8-05eb-4c86-bc65-b0408f90dfaf
+
 Ask a question in your own words (typed or spoken) and MPJ answers and guides you on screen.
 
 > 🇮🇹 MPJ ti insegna Ableton Live illuminando il tasto giusto da cliccare, passo dopo passo.
