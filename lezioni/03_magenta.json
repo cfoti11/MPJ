@@ -284,5 +284,6 @@
   "generate",
   "drumify"
  ],
- "pro": true
+ "pro": true,
+ "requisito": "magenta"
 }

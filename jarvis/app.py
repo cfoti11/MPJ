@@ -7,6 +7,7 @@ from PySide6.QtWidgets import (QMessageBox, QApplication, QWidget, QVBoxLayout, 
                                QCheckBox, QComboBox, QFrame, QSizePolicy)
 import win32gui, win32process, os as _os
 
+from . import requisiti
 from . import uia, lessons, ai as ai_mod, ricette, glossario, claude_ai, gemini_ai, config, segnalazioni, licenza, i18n
 from .i18n import T, L
 BRAINS = ["gemini", "claude", "ollama"]
@@ -230,7 +231,8 @@ class Jarvis(QWidget):
     def show_desc(self, row):
         if 0 <= row < len(self.lessons):
             d = self.lessons[row]
-            self.lbl_desc.setText(f"{L(d.get('descrizione',''))}  ({T('n_passi', n=len(d.get('passi',[])))})")
+            extra = ("  " + T("richiede_" + d["requisito"])) if d.get("requisito") else ""
+            self.lbl_desc.setText(f"{L(d.get('descrizione',''))}  ({T('n_passi', n=len(d.get('passi',[])))}){extra}")
 
     def reload_lessons(self):
         self.lessons = lessons.load_all()
@@ -511,11 +513,49 @@ class Jarvis(QWidget):
         elif bb is not None and box.clickedButton() is bb:
             import webbrowser; webbrowser.open(licenza.URL_ACQUISTO)
 
+    def controlla_requisito(self, lesson):
+        """Se alla lezione serve un plugin non installato, spiega come averlo. True = si può partire."""
+        req = lesson.get("requisito")
+        chk = requisiti.CONTROLLI.get(req)
+        try:
+            if not chk or chk():
+                return True
+        except Exception:
+            return True
+        box = QMessageBox(self)
+        box.setWindowTitle(config.NOME)
+        box.setIcon(QMessageBox.Information)
+        box.setText(T("manca_" + req))
+        dett = T("installa_" + req, cartella=requisiti.cartella_destinazione_magenta())
+        if requisiti.ha_max_for_live() is not True:
+            dett += "\n\n" + T("serve_m4l")
+        box.setInformativeText(dett)
+        b_dl = box.addButton(T("scarica_gratis"), QMessageBox.AcceptRole)
+        b_ok = box.addButton(T("gia_installato"), QMessageBox.ActionRole)
+        box.addButton(T("chiudi"), QMessageBox.RejectRole)
+        box.exec()
+        if box.clickedButton() is b_dl:
+            import webbrowser
+            webbrowser.open(requisiti.URL_MAGENTA)
+            try:
+                dest = requisiti.cartella_destinazione_magenta()
+                os.makedirs(dest, exist_ok=True)
+                os.startfile(dest)
+            except Exception:
+                pass
+            return False
+        if box.clickedButton() is b_ok:
+            return True
+        segnalazioni.invia("requisito_mancante", req=req)
+        return False
+
     def start_lesson(self, lesson):
         if not lesson.get("passi"):
             return
         if lesson.get("pro") and not self.lic.puo("lezioni_avanzate"):
             self.offri_pro(T("questa_lezione"))
+            return
+        if not self.controlla_requisito(lesson):
             return
         self.runner = lessons.Runner(lesson)
         self.runner.goto(0, self.scanner.get())

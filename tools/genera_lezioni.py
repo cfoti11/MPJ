@@ -140,6 +140,7 @@ def mz(box, lab=""):
     return {"dentro": MAG, "box": box, "base": MB, "etichetta": lab}
 GEN_SLOT = {"aid_re": r"SessionView\.Track\[0\]\.Slot\[\d+\]", "name_contains": "GENERATE", "pick": 0}
 save("03_magenta.json", {
+ "requisito": "magenta",
  "titolo": "4 · Magenta Studio: l'AI crea ritmi per te",
  "descrizione": "Usi il plugin AI Magenta Studio per generare 8 varianti di batteria nella traccia 1. Serve la batteria della lezione 2 sulla traccia 1.",
  "passi": [
