@@ -6,7 +6,7 @@ from . import config
 
 # Indirizzo a cui inviare le segnalazioni (es. un DSN di Sentry o un proprio server). Vuoto = solo in locale.
 ENDPOINT = ""
-SENTRY_DSN = ""
+SENTRY_DSN = "https://f820e1f03c3c851706e2df4a4d99939e@o4512670551441408.ingest.de.sentry.io/4512670570905680"
 
 _settings = {}
 _ultime = {}
@@ -80,4 +80,5 @@ def _excepthook(tp, val, tb):
         pass
     # percorsi dei file anonimizzati (niente nome utente)
     anon = testo.replace(os.path.expanduser("~"), "~")
-    invia("crash", messaggio=f"{tp.__name__}: {val}"[:300], traccia=anon[-4000:])
+    msg = f"{tp.__name__}: {val}".replace(os.path.expanduser("~"), "~")
+    invia("crash", messaggio=msg[:300], traccia=anon[-4000:])
