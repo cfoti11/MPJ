@@ -15,8 +15,9 @@ def _ver(name):
 
 
 class GeminiAI:
-    def __init__(self, key, model):
+    def __init__(self, key, model, alternative=None):
         self.key, self.model = key, model
+        self.alternative = alternative or []     # altri modelli disponibili per questa chiave
         self.history = []
 
     def _h(self):
@@ -45,8 +46,45 @@ class GeminiAI:
         out.sort(key=lambda n: (_ver(n), "lite" not in n, "preview" not in n, "exp" not in n), reverse=True)
         return out
 
-    def _call(self, model, body):
-        return requests.post(f"{BASE}/models/{model}:generateContent", headers=self._h(), json=body, timeout=120)
+    def _call(self, model, body, timeout=60):
+        return requests.post(f"{BASE}/models/{model}:generateContent", headers=self._h(), json=body, timeout=timeout)
+
+    def _call_resiliente(self, body):
+        """Se Gemini è sovraccarico (503/500) o al limite (429): riprova una volta, poi prova altri modelli."""
+        import time
+        occupato = (429, 500, 503)
+        try:
+            r = self._call(self.model, body)
+        except requests.RequestException:
+            r = None
+        if r is not None and r.status_code == 200:
+            return r
+        if r is None or r.status_code in occupato:
+            time.sleep(1.5)
+            try:
+                r = self._call(self.model, body)
+                if r.status_code == 200:
+                    return r
+            except requests.RequestException:
+                r = None
+        if r is not None and r.status_code not in occupato + (404,):
+            return r                     # errore vero (chiave sbagliata ecc.): inutile insistere
+        prova = []
+        for m in self.alternative + PREFERITI:
+            if m != self.model and m not in prova:
+                prova.append(m)
+        for alt in prova[:5]:
+            try:
+                r2 = self._call(alt, body, timeout=45)
+            except requests.RequestException:
+                continue
+            if r2.status_code == 200:
+                self.model = alt
+                return r2
+            r = r2
+        if r is None:
+            raise RuntimeError("timeout")
+        return r
 
     def test(self):
         body = {"contents": [{"role": "user", "parts": [{"text": "ciao"}]}], "generationConfig": {"maxOutputTokens": 5}}
@@ -79,13 +117,7 @@ class GeminiAI:
         body = {"system_instruction": {"parts": [{"text": ISTRUZIONI + ai_mod.knowledge() + ai_mod.lingua_istruzione()}]},
                 "contents": contents,
                 "generationConfig": {"temperature": 0.2, "maxOutputTokens": 2000, "responseMimeType": "application/json"}}
-        r = self._call(self.model, body)
-        if r.status_code in (404, 429, 503):   # modello non disponibile o limite gratuito: prova un altro Flash
-            for alt in [m for m in PREFERITI if m != self.model]:
-                r2 = self._call(alt, body)
-                if r2.status_code == 200:
-                    self.model, r = alt, r2
-                    break
+        r = self._call_resiliente(body)
         if r.status_code != 200:
             raise RuntimeError(self._err(r))
         cand = (r.json().get("candidates") or [{}])[0]

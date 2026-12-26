@@ -162,7 +162,17 @@
    "target": {
     "aid": "Transport.DrawMode"
    },
-   "azione": "click"
+   "azione": "click",
+   "attendi": {
+    "attivo": {
+     "aid": "Transport.DrawMode"
+    }
+   },
+   "salta_se": {
+    "attivo": {
+     "aid": "Transport.DrawMode"
+    }
+   }
   },
   {
    "testo": "Disegna la cassa sui 4 tempi",

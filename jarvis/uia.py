@@ -44,10 +44,11 @@ def main_window():
 
 
 class Elem:
-    __slots__ = ("aid", "name", "lct", "ctype", "rect", "depth", "parent", "hwnd")
-    def __init__(self, aid, name, lct, ctype, rect, depth, parent, hwnd):
+    __slots__ = ("aid", "name", "lct", "ctype", "rect", "depth", "parent", "hwnd", "on")
+    def __init__(self, aid, name, lct, ctype, rect, depth, parent, hwnd, on=None):
         self.aid, self.name, self.lct, self.ctype = aid or "", name or "", lct or "", ctype
         self.rect, self.depth, self.parent, self.hwnd = rect, depth, parent, hwnd
+        self.on = on      # stato acceso/spento delle caselle (es. matita), None se non si sa
     def center(self):
         l, t, r, b = self.rect
         return ((l + r) // 2, (t + b) // 2)
@@ -303,8 +304,9 @@ class Scanner:
             while ch:
                 try:
                     r = ch.CurrentBoundingRectangle
+                    ct = ch.CurrentControlType
                     e = Elem(ch.CurrentAutomationId, ch.CurrentName, ch.CurrentLocalizedControlType,
-                             ch.CurrentControlType, (r.left, r.top, r.right, r.bottom), depth, parent, hwnd)
+                             ct, (r.left, r.top, r.right, r.bottom), depth, parent, hwnd, _toggle(ch) if ct == 50002 else None)
                     elems.append(e)
                     walk(ch, depth + 1, e, hwnd)
                 except Exception:
@@ -327,6 +329,19 @@ class Scanner:
                 pass
         mr = win32gui.GetWindowRect(main)
         return Snapshot(elems, mr, minimized, foreground)
+
+
+def _toggle(el):
+    """Stato di una casella/interruttore (True acceso, False spento, None se non leggibile)."""
+    try:
+        mod, ia = _uia()
+        pat = el.GetCurrentPattern(10015)          # TogglePattern
+        if not pat:
+            return None
+        tp = pat.QueryInterface(mod.IUIAutomationTogglePattern)
+        return tp.CurrentToggleState == 1
+    except Exception:
+        return None
 
 
 def focus_ableton():

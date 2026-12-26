@@ -3,7 +3,7 @@ import os, sys, json, uuid, shutil
 
 NOME = "MPJ"
 NOME_ESTESO = "MPJ"
-VERSIONE = "0.9.0-beta"
+VERSIONE = "0.9.1-beta"
 
 FROZEN = getattr(sys, "frozen", False)
 # Risorse (lezioni, conoscenze): dentro l'installazione

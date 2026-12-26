@@ -77,6 +77,9 @@ def cond_true(cond, snap, start, vars):
         key = json.dumps(cond["cambia"], sort_keys=True)
         e = snap.find(cond["cambia"], vars)
         return e is not None and e.name != start.get("name:" + key)
+    if "attivo" in cond:          # {"attivo": spec} -> la casella è accesa (None se non si sa)
+        e = snap.find(cond["attivo"], vars)
+        return None if e is None or e.on is None else e.on
     if "nome_contiene" in cond:   # {"nome_contiene": [spec, "testo"]}
         spec, txt = cond["nome_contiene"]
         e = snap.find(spec, vars)
@@ -156,7 +159,10 @@ class Runner:
         if st.get("salta_se") and cond_true(st["salta_se"], snap, self.start, self.vars):
             return True
         if st.get("attendi"):
-            return cond_true(st["attendi"], snap, self.start, self.vars)
+            r = cond_true(st["attendi"], snap, self.start, self.vars)
+            if r is not None:
+                return r
+            # stato non leggibile: si va avanti con il clic, come prima
         az = st.get("azione", "click")
         t1, t2 = self.targets(snap)
         for kind, a, b in mouse_events:

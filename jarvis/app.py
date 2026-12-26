@@ -294,11 +294,26 @@ class Jarvis(QWidget):
         model = self.settings.get(br + "_modello") or (self.settings.get(br + "_modelli") or mods)[0]
         cur = getattr(self, "_cloud", None)
         if cur is None or cur.key != key or cur.model != model or getattr(self, "_cloud_br", "") != br:
-            self._cloud = (gemini_ai.GeminiAI if br == "gemini" else claude_ai.ClaudeAI)(key, model)
+            self._cloud = gemini_ai.GeminiAI(key, model, self.settings.get("gemini_modelli")) if br == "gemini" \
+                else claude_ai.ClaudeAI(key, model)
             self._cloud_br = br
         return self._cloud
 
     claude = cloud   # compatibilità
+
+    def altro_cloud(self):
+        """Il cervello online di riserva (Claude se si usa Gemini e viceversa), se c'è la sua chiave."""
+        br = self.settings.get("cervello")
+        altro = {"gemini": "claude", "claude": "gemini"}.get(br)
+        if not altro or not self.settings.get(altro + "_key_enc") or not self.lic.puo("ai_online"):
+            return None, None
+        key = claude_ai.decifra(self.settings[altro + "_key_enc"])
+        if not key:
+            return None, None
+        if altro == "gemini":
+            mods = self.settings.get("gemini_modelli") or gemini_ai.MODELLI
+            return "Gemini", gemini_ai.GeminiAI(key, self.settings.get("gemini_modello") or mods[0], mods)
+        return "Claude", claude_ai.ClaudeAI(key, self.settings.get("claude_modello") or claude_ai.MODELLI[0])
 
     def save_key(self):
         br = self.settings.get("cervello")
@@ -639,6 +654,9 @@ class Jarvis(QWidget):
         """Sposta il pannello in un angolo libero se copre il tasto da cliccare."""
         scr = self.screen() or QApplication.primaryScreen()
         ag = scr.availableGeometry(); dpr = scr.devicePixelRatio()
+        mx = self.settings.get("demo_max_x") if config.DEBUG else None   # solo per registrare demo
+        if mx:
+            ag.setRight(min(ag.right(), int(mx)))
         w, h = self.frameGeometry().width(), self.frameGeometry().height()
         m = 12
         h = min(h, ag.height() - 2 * m)
@@ -701,6 +719,22 @@ class Jarvis(QWidget):
         except Exception:
             fpid = 0
         show = snap is not None and not snap.minimized and (snap.foreground or fpid == self.my_pid)
+        if not show and snap is not None and not snap.minimized and fg:
+            # davanti c'è un'altra finestra: se non copre il tasto da illuminare, l'illuminazione si mostra lo stesso
+            try:
+                import ctypes
+                ab = set(uia.ableton_windows())
+                rr = [x.rect for x in (t1, t2) if x] + ([hint[0]] if hint and hint[0] else [])
+                def scoperto(r):
+                    hw = win32gui.WindowFromPoint(((r[0] + r[2]) // 2, (r[1] + r[3]) // 2))
+                    root = ctypes.windll.user32.GetAncestor(hw, 2) or hw       # GA_ROOT
+                    if root in ab:
+                        return True
+                    _, pid = win32process.GetWindowThreadProcessId(root)
+                    return pid == self.my_pid
+                show = bool(rr) and all(scoperto(r) for r in rr)
+            except Exception:
+                pass
         if hint and show:
             rect, bubble, warn = hint
             if rect:
@@ -790,11 +824,18 @@ class Jarvis(QWidget):
         if c:
             nome = "Gemini" if self.settings.get("cervello") == "gemini" else "Claude"
             self.chat.append(f"<p style='color:#8892b8'><i>{T('sta_guardando', nome=nome)}</i></p>")
+            nome_r, riserva = self.altro_cloud()
             def work_c():
                 try:
                     data = c.ask(q, summary)
                 except Exception as e:
                     data = e
+                    if riserva is not None:          # Gemini pieno? provo con l'altro cervello
+                        try:
+                            data = riserva.ask(q, summary)
+                            data["_riserva"] = nome_r
+                        except Exception as e2:
+                            data = e
                 self.bridge.ai_done.emit(q, data)
             threading.Thread(target=work_c, daemon=True).start()
             return
@@ -827,8 +868,14 @@ class Jarvis(QWidget):
         self.b_ask.setEnabled(True)
         if isinstance(data, Exception):
             segnalazioni.invia("errore_ai", cervello=self.settings.get("cervello"), messaggio=str(data)[:200])
-            self.chat.append(f"<p style='color:#ffb347'>{T('ai_errore', err=data)}</p>")
+            s = str(data).lower()
+            if any(k in s for k in ("demand", "overload", "unavailable", "quota", "rate", "exhausted", "timeout", "busy")):
+                self.chat.append(f"<p style='color:#ffb347'>{T('ai_occupata')}</p>")
+            else:
+                self.chat.append(f"<p style='color:#ffb347'>{T('ai_errore', err=data)}</p>")
             return
+        if data.get("_riserva"):
+            self.chat.append(f"<p style='color:#8892b8'><i>{T('ai_riserva', nome=data['_riserva'])}</i></p>")
         ans = (data.get("risposta") or "").replace("\n", "<br>")
         self.chat.append(f"<p><b style='color:#ff40c8'>MPJ:</b> {ans}</p>")
         lesson = ai_mod.steps_to_lesson(q, data, getattr(self, "ask_snap", None) or self.scanner.get())
@@ -897,6 +944,9 @@ class Jarvis(QWidget):
                 self.stop_lesson()
             elif a == "modello":
                 self.cmb.setCurrentText(cmd["nome"]); self.set_model(cmd["nome"])
+            elif a == "registra":
+                threading.Thread(target=registra_schermo, args=(os.path.join(d, cmd.get("file", "demo.mp4")),
+                                 float(cmd.get("secondi", 120)), int(cmd.get("fps", 15))), daemon=True).start()
             elif a == "esci":
                 self.close()
             elif a == "chat":
@@ -910,6 +960,32 @@ class Jarvis(QWidget):
         self.scanner.stop()
         self.overlay.close()
         super().closeEvent(ev)
+
+
+def registra_schermo(percorso, secondi, fps):
+    """Solo per collaudo/demo: registra il monitor principale (con il puntatore disegnato) in un MP4."""
+    import mss, cv2, numpy as np, ctypes
+    from ctypes import wintypes
+    stop = percorso + ".stop"
+    with mss.mss() as m:
+        mon = m.monitors[1]
+        w, h = mon["width"], mon["height"]
+        vw = cv2.VideoWriter(percorso, cv2.VideoWriter_fourcc(*"mp4v"), fps, (w, h))
+        t0 = time.time(); n = 0
+        pt = wintypes.POINT()
+        while time.time() - t0 < secondi and not os.path.exists(stop):
+            fr = np.array(m.grab(mon))[:, :, :3].copy()
+            ctypes.windll.user32.GetCursorPos(ctypes.byref(pt))
+            x, y = pt.x - mon["left"], pt.y - mon["top"]
+            pts = np.array([[x, y], [x, y + 22], [x + 6, y + 17], [x + 11, y + 27], [x + 15, y + 25], [x + 10, y + 15], [x + 17, y + 15]], np.int32)
+            cv2.fillPoly(fr, [pts], (255, 255, 255)); cv2.polylines(fr, [pts], True, (0, 0, 0), 1, cv2.LINE_AA)
+            n += 1
+            while time.time() - t0 < n / fps:
+                time.sleep(0.002)
+            vw.write(fr)
+        vw.release()
+    with open(percorso + ".fatto", "w") as f:
+        f.write(str(n))
 
 
 def icona():
@@ -934,7 +1010,18 @@ def main():
     w = Jarvis()
     w.setMaximumWidth(520)
     w.show()
-    QTimer.singleShot(200, lambda: w.dodge(None))
+    def visibile():
+        # chi avvia MPJ "nascosto" (es. da uno script) può farlo partire ridotto a icona: lo riporto sempre visibile
+        try:
+            h = int(w.winId())
+            if win32gui.IsIconic(h) or not win32gui.IsWindowVisible(h):
+                win32gui.ShowWindow(h, 9)          # SW_RESTORE
+        except Exception:
+            pass
+        w.showNormal(); w.raise_(); w.activateWindow()
+        w.dodge(None)
+    QTimer.singleShot(200, visibile)
+    QTimer.singleShot(1500, visibile)
     sys.exit(app.exec())
 
 

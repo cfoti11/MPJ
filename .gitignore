@@ -29,3 +29,12 @@ build_tools/*.zip
 build_tools/*.spec
 build_tools/build_log.txt
 build_tools/Output/
+
+# Registrazioni demo
+tools/*.mp4
+tools/*.mp4.*
+promo/
+tools/*.jpg
+tools/rec_audio*
+tools/sospendi_pc.bat
+tools/*.started
