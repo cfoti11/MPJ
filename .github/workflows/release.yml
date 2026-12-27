@@ -1,4 +1,5 @@
 # Crea MPJ-windows.zip in automatico sui server di GitHub.
+# - Push su main che cambia VERSIONE in jarvis/config.py: crea la release vVERSIONE (testo da RELEASE_NOTES.md) con lo zip.
 # - Quando crei una release su GitHub (questo crea il tag vX.Y.Z) o fai push di un tag: crea lo zip e lo allega alla release.
 # - "Run workflow" a mano dalla scheda Actions: crea solo lo zip di prova (scaricabile dalla pagina del run).
 name: Build MPJ
@@ -6,6 +7,8 @@ name: Build MPJ
 on:
   push:
     tags: ["v*"]
+    branches: [main]
+    paths: ["jarvis/config.py"]
   workflow_dispatch:
 
 permissions:
@@ -16,6 +19,18 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
+
+      # Push su main che cambia VERSIONE in jarvis/config.py: se il tag non esiste ancora, si pubblica una nuova release
+      - name: Nuova versione?
+        id: ver
+        if: github.ref == 'refs/heads/main'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          v=$(grep -oP 'VERSIONE = "\K[^"]+' jarvis/config.py)
+          echo "tag=v$v" >> $GITHUB_OUTPUT
+          if gh release view "v$v" >/dev/null 2>&1; then echo "nuova=no" >> $GITHUB_OUTPUT; else echo "nuova=si" >> $GITHUB_OUTPUT; fi
 
       - uses: actions/setup-python@v5
         with:
@@ -62,9 +77,13 @@ jobs:
           path: MPJ-windows.zip
 
       - name: Allega lo zip alla release
-        if: github.event_name != 'workflow_dispatch'
+        if: github.event_name != 'workflow_dispatch' && steps.ver.outputs.nuova != 'no'
         uses: softprops/action-gh-release@v2
         with:
+          tag_name: ${{ steps.ver.outputs.tag || github.ref_name }}
+          target_commitish: ${{ github.sha }}
+          name: ${{ steps.ver.outputs.tag && format('MPJ {0}', steps.ver.outputs.tag) || '' }}
+          body_path: ${{ steps.ver.outputs.tag && 'RELEASE_NOTES.md' || '' }}
           files: MPJ-windows.zip
-          prerelease: ${{ contains(github.ref_name, 'beta') || contains(github.ref_name, 'alpha') }}
+          prerelease: ${{ contains(steps.ver.outputs.tag || github.ref_name, 'beta') || contains(steps.ver.outputs.tag || github.ref_name, 'alpha') }}
           generate_release_notes: false
