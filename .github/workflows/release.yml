@@ -1,13 +1,11 @@
 # Crea MPJ-windows.zip in automatico sui server di GitHub.
-# - Quando pubblichi una release (o fai push di un tag vX.Y.Z): crea lo zip e lo allega alla release.
+# - Quando crei una release su GitHub (questo crea il tag vX.Y.Z) o fai push di un tag: crea lo zip e lo allega alla release.
 # - "Run workflow" a mano dalla scheda Actions: crea solo lo zip di prova (scaricabile dalla pagina del run).
 name: Build MPJ
 
 on:
   push:
     tags: ["v*"]
-  release:
-    types: [published]
   workflow_dispatch:
 
 permissions:
