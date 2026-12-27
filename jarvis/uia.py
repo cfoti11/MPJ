@@ -126,10 +126,12 @@ class Snapshot:
         if spec and "menubar" in spec:
             return self._menubar(int(spec["menubar"]))
         if spec and "menu_pos" in spec:
-            # prima l'id del comando; se in questa lingua/versione è diverso, la posizione nel menu aperto
+            # la posizione nel menu aperto è affidabile in ogni lingua; gli id dei comandi cambiano tra un avvio e l'altro
+            e = self._menu_item(int(spec["menu_pos"]))
+            if e is not None:
+                return e
             rest = {k: v for k, v in spec.items() if k != "menu_pos"}
-            e = self.find(rest, vars) if rest else None
-            return e if e is not None else self._menu_item(int(spec["menu_pos"]))
+            return self.find(rest, vars) if rest else None
         if spec and "sidebar" in spec:
             e = self._sidebar(spec["sidebar"])
             return e if e is not None and e.visible() else None

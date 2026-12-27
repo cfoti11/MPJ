@@ -1,7 +1,7 @@
 ; Installer di MPJ (si compila con Inno Setup 6: https://jrsoftware.org/isinfo.php)
 [Setup]
 AppName=MPJ - Music Production Journey
-AppVersion=0.9.2-beta
+AppVersion=0.9.3-beta
 DefaultDirName={localappdata}\Programs\MPJ
 DefaultGroupName=MPJ
 PrivilegesRequired=lowest
