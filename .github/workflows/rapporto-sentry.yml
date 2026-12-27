@@ -1,0 +1,31 @@
+# Ogni giorno legge gli errori arrivati su Sentry e li scrive nell'issue "Rapporto errori (Sentry)".
+# Claude legge quell'issue per il riepilogo giornaliero. Serve il secret SENTRY_TOKEN (solo lettura).
+name: Rapporto Sentry
+
+on:
+  schedule:
+    - cron: "17 16 * * *"      # ogni giorno alle 17:17 ora italiana d'inverno
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  rapporto:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Leggi Sentry e scrivi il rapporto
+        env:
+          SENTRY_TOKEN: ${{ secrets.SENTRY_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 tools/ci/rapporto_sentry.py > rapporto.md
+          gh label create rapporto-sentry --color B60205 --description "Rapporto automatico da Sentry" --force
+          n=$(gh issue list --label rapporto-sentry --state open --json number --jq '.[0].number')
+          if [ -z "$n" ]; then
+            gh issue create --title "Rapporto errori (Sentry)" --label rapporto-sentry --body-file rapporto.md
+          else
+            gh issue edit "$n" --body-file rapporto.md
+          fi
