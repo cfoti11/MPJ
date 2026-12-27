@@ -39,7 +39,8 @@
    "spiega": "Se Ableton chiede di salvare il progetto vecchio, scegli «No» (oppure «Sì» se ti serve).",
    "target": {
     "aid": "706",
-    "ct": 50011
+    "ct": 50011,
+    "menu_pos": 0
    },
    "azione": "click",
    "attendi": {

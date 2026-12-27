@@ -13,7 +13,8 @@ def save(name, d):
 MENUBAR = {"File": 0, "Modifica": 1, "Crea": 2, "Riproduzione": 3, "Visualizza": 4, "Naviga": 5, "Opzioni": 6, "Aiuto": 7}
 MENU = lambda n: {"menubar": MENUBAR[n]}
 CMD = {"^Nuovo Live Set": "706", "^Salva Live Set come": "718", "^Esporta Audio/Video": "724"}
-MENU_RE = lambda r: {"aid": CMD[r], "ct": 50011}
+POS = {"^Nuovo Live Set": 0, "^Salva Live Set come": 9, "^Esporta Audio/Video": 14}
+MENU_RE = lambda r: {"aid": CMD[r], "ct": 50011, "menu_pos": POS[r]}
 SLOT = lambda t, s: {"aid": f"SessionView.Track[{t}].Slot[{s}]"}
 TITLE = lambda t: {"aid": f"SessionView.Track[{t}].TitleBar"}
 LAUNCH = lambda t, s: {"dentro": SLOT(t, s), "box": [0, 0, 18, 17], "base": [93, 17]}

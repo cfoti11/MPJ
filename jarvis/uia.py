@@ -85,6 +85,17 @@ class Snapshot:
         items = [e for e in self.elems if e.parent is bar and e.ctype == 50011 and e.visible()]
         return items[n] if 0 <= n < len(items) else None
 
+    def _menu_item(self, n):
+        """n-esima voce (senza separatori) del menu a tendina aperto, in qualsiasi lingua (es. File: Salva come = 9)."""
+        bars = [e for e in self.elems if e.ctype == 50010 and e.visible()]
+        bar = max(bars, key=lambda e: e.rect[2] - e.rect[0]) if bars else None
+        menus = [e for e in self.elems if e.ctype == 50009 and e.visible() and e is not bar]
+        if not menus:
+            return None
+        menu = max(menus, key=lambda e: e.depth)
+        items = [e for e in self.elems if e.parent is menu and e.ctype == 50011 and e.visible() and (e.name or "").strip()]
+        return items[n] if 0 <= n < len(items) else None
+
     def _sidebar(self, n):
         """Barra laterale del Browser: "albero" = tutta la barra, n = n-esima voce della Libreria (Tutto=0, Suoni=1, Drums=2…)."""
         trees = [e for e in self.elems if e.ctype == 50023 and e.visible()
@@ -114,6 +125,11 @@ class Snapshot:
     def find(self, spec, vars=None):
         if spec and "menubar" in spec:
             return self._menubar(int(spec["menubar"]))
+        if spec and "menu_pos" in spec:
+            # prima l'id del comando; se in questa lingua/versione è diverso, la posizione nel menu aperto
+            rest = {k: v for k, v in spec.items() if k != "menu_pos"}
+            e = self.find(rest, vars) if rest else None
+            return e if e is not None else self._menu_item(int(spec["menu_pos"]))
         if spec and "sidebar" in spec:
             e = self._sidebar(spec["sidebar"])
             return e if e is not None and e.visible() else None
