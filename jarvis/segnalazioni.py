@@ -65,10 +65,18 @@ def _sentry(ev):
     key, host, proj = m.groups()
     body = {"event_id": uuid.uuid4().hex, "platform": "python", "level": "error" if ev["tipo"] == "crash" else "warning",
             "release": f"{config.NOME}@{config.VERSIONE}", "user": {"id": ev.get("id")},
-            "message": ev.get("messaggio") or ev["tipo"], "tags": {"tipo": ev["tipo"], "ableton": ev.get("ableton", "")},
+            "message": ev.get("messaggio") or ev["tipo"],
+            "culprit": _dettaglio(ev), "tags": {"tipo": ev["tipo"], "ableton": ev.get("ableton", "")},
             "extra": ev}
     requests.post(f"https://{host}/api/{proj}/store/", json=body, timeout=10,
                   headers={"X-Sentry-Auth": f"Sentry sentry_version=7, sentry_key={key}, sentry_client=mpj/{config.VERSIONE}"})
+
+
+def _dettaglio(ev):
+    """Riga breve mostrata sotto il titolo in Sentry (al posto di «No error message»)."""
+    salta = {"app", "versione", "id", "windows", "ableton", "t", "tipo", "traccia"}
+    parti = [f"{k}={v}" for k, v in ev.items() if k not in salta and v not in (None, "")]
+    return (", ".join(parti) or ev["tipo"])[:200]
 
 
 def _excepthook(tp, val, tb):
