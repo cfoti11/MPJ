@@ -9,6 +9,31 @@ PREFERITI = ["gemini-3.8-flash", "gemini-3.7-flash", "gemini-3.6-flash", "gemini
 MODELLI = PREFERITI[:]
 
 
+def _limite(r):
+    """Per una risposta 429: (secondi da aspettare indicati da Google o None, True se è finito il limite del giorno)."""
+    try:
+        err = r.json().get("error", {}) or {}
+    except Exception:
+        return None, False
+    secs, giorno = None, False
+    for d in err.get("details") or []:
+        tipo = str(d.get("@type", ""))
+        if tipo.endswith("RetryInfo"):
+            m = re.match(r"([\d.]+)s", str(d.get("retryDelay", "")))
+            if m:
+                secs = float(m.group(1))
+        if tipo.endswith("QuotaFailure"):
+            for v in d.get("violations") or []:
+                q = (str(v.get("quotaId", "")) + str(v.get("quotaMetric", ""))).lower()
+                if "perday" in q or "per_day" in q:
+                    giorno = True
+    if secs is None:
+        m = re.search(r"retry in ([\d.]+)\s*s", str(err.get("message", "")), re.I)
+        if m:
+            secs = float(m.group(1))
+    return secs, giorno
+
+
 def _ver(name):
     m = re.search(r"gemini-(\d+)\.(\d+)", name)
     return (int(m.group(1)), int(m.group(2))) if m else (0, 0)
@@ -19,6 +44,16 @@ class GeminiAI:
         self.key, self.model = key, model
         self.alternative = alternative or []     # altri modelli disponibili per questa chiave
         self.history = []
+        self.avviso = None                       # funzione(testo) per mostrare all'utente cosa sta succedendo
+        self._giorno = False                     # l'ultima risposta era "finite le richieste di oggi"
+
+    def _avvisa(self, chiave, **kw):
+        if self.avviso:
+            try:
+                from .i18n import T
+                self.avviso(T(chiave, **kw))
+            except Exception:
+                pass
 
     def _h(self):
         return {"x-goog-api-key": self.key, "content-type": "application/json"}
@@ -50,21 +85,37 @@ class GeminiAI:
         return requests.post(f"{BASE}/models/{model}:generateContent", headers=self._h(), json=body, timeout=timeout)
 
     def _call_resiliente(self, body):
-        """Se Gemini è sovraccarico (503/500) o al limite (429): riprova una volta, poi prova altri modelli."""
+        """Se Gemini è sovraccarico (503/500) o al limite (429): aspetta quanto dice Google e riprova,
+        oppure, se sono finite le richieste di oggi, passa subito a un altro modello."""
         import time
         occupato = (429, 500, 503)
+        self._giorno = False
         try:
             r = self._call(self.model, body)
         except requests.RequestException:
             r = None
         if r is not None and r.status_code == 200:
             return r
-        if r is None or r.status_code in occupato:
-            time.sleep(1.5)
+        riprova = r is None or r.status_code in (500, 503)
+        attesa = 1.5
+        if r is not None and r.status_code == 429:
+            secs, giorno = _limite(r)
+            if giorno:
+                self._giorno = True
+                self._avvisa("ai_fine_giorno", m=self.model)
+            elif secs is None or secs <= 45:
+                riprova = True
+                if secs:
+                    attesa = secs + 0.5
+                    self._avvisa("ai_attesa", s=int(round(secs + 0.5)))
+        if riprova:
+            time.sleep(attesa)
             try:
                 r = self._call(self.model, body)
                 if r.status_code == 200:
                     return r
+                if r.status_code == 429:
+                    self._giorno = _limite(r)[1]
             except requests.RequestException:
                 r = None
         if r is not None and r.status_code not in occupato + (404,):
@@ -80,8 +131,13 @@ class GeminiAI:
                 continue
             if r2.status_code == 200:
                 self.model = alt
+                self._giorno = False
                 return r2
             r = r2
+            if r2.status_code == 429:
+                self._giorno = self._giorno and _limite(r2)[1]
+            else:
+                self._giorno = False
         if r is None:
             raise RuntimeError("timeout")
         return r
@@ -119,7 +175,7 @@ class GeminiAI:
                 "generationConfig": {"temperature": 0.2, "maxOutputTokens": 2000, "responseMimeType": "application/json"}}
         r = self._call_resiliente(body)
         if r.status_code != 200:
-            raise RuntimeError(self._err(r))
+            raise RuntimeError("quota_giorno" if self._giorno else self._err(r))
         cand = (r.json().get("candidates") or [{}])[0]
         txt = "".join(p.get("text", "") for p in cand.get("content", {}).get("parts", []) if not p.get("thought"))
         m = re.search(r"\{.*\}", txt, re.S)

@@ -57,6 +57,7 @@ def save_settings(s):
 
 class Bridge(QObject):
     ai_done = Signal(object, object)   # (question, data or Exception)
+    ai_avviso = Signal(str)            # messaggi dell'AI mentre lavora (es. "riprovo tra 20 secondi")
     models = Signal(object)
     stream = Signal(str)
     keytest = Signal(str)
@@ -90,6 +91,7 @@ class Jarvis(QWidget):
         self.ai = ai_mod.AI(self.settings.get("modello", "qwen2.5:14b"))
         self.bridge = Bridge()
         self.bridge.ai_done.connect(self.on_ai_done)
+        self.bridge.ai_avviso.connect(lambda t: self.chat.append(f"<p style='color:#8892b8'><i>{t}</i></p>"))
         self.bridge.models.connect(self.on_models)
         self.bridge.stream.connect(self.on_stream)
         self.bridge.keytest.connect(self.on_keytest)
@@ -825,6 +827,8 @@ class Jarvis(QWidget):
             nome = "Gemini" if self.settings.get("cervello") == "gemini" else "Claude"
             self.chat.append(f"<p style='color:#8892b8'><i>{T('sta_guardando', nome=nome)}</i></p>")
             nome_r, riserva = self.altro_cloud()
+            if hasattr(c, "avviso"):
+                c.avviso = self.bridge.ai_avviso.emit
             def work_c():
                 try:
                     data = c.ask(q, summary)
@@ -869,7 +873,9 @@ class Jarvis(QWidget):
         if isinstance(data, Exception):
             segnalazioni.invia("errore_ai", cervello=self.settings.get("cervello"), messaggio=str(data)[:200])
             s = str(data).lower()
-            if any(k in s for k in ("demand", "overload", "unavailable", "quota", "rate", "exhausted", "timeout", "busy")):
+            if "quota_giorno" in s:
+                self.chat.append(f"<p style='color:#ffb347'>{T('ai_quota_giorno')}</p>")
+            elif any(k in s for k in ("demand", "overload", "unavailable", "quota", "rate", "exhausted", "timeout", "busy")):
                 self.chat.append(f"<p style='color:#ffb347'>{T('ai_occupata')}</p>")
             else:
                 self.chat.append(f"<p style='color:#ffb347'>{T('ai_errore', err=data)}</p>")
